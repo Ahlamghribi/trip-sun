@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trip Sun — Immigrez au Canada</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:#0d0000;color:#fff;overflow-x:hidden}
+a{text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ===== VARIABLES ===== */
+:root{
+  --red:#E63946;
+  --red-shadow:rgba(230,57,70,.45);
+  --green:#25D366;
+  --white:#fff;
+  --dark:#0d0000;
+  --grey:#f4f4f4;
+  --text-muted:rgba(255,255,255,.6);
+  --radius:12px;
+  --radius-lg:20px;
+}
+
+/* ===== UTILS ===== */
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.red{color:var(--red)!important}
+.section-tag{color:var(--red);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.section-tag::before{content:'';width:28px;height:2px;background:var(--red)}
+.section-h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;line-height:1.2;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;padding:15px 28px;border-radius:var(--radius);transition:.3s}
+.btn:hover{transform:translateY(-3px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 28px var(--red-shadow)}
+.btn-red:hover{box-shadow:0 16px 40px var(--red-shadow);color:#fff}
+.btn-wa{background:var(--green);color:#fff}
+.btn-wa:hover{background:#128C7E;color:#fff}
+
+/* ===== URGENCY BAR ===== */
+#urgency-bar{
+  position:fixed;top:0;left:0;right:0;z-index:9999;
+  background:var(--red);display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:12px;padding:10px 52px 10px 20px;
+  font-size:14px;font-weight:600;
+  box-shadow:0 4px 20px var(--red-shadow);
+}
+.pulse-dot{width:9px;height:9px;background:#fff;border-radius:50%;animation:dot-pulse 1.2s infinite}
+@keyframes dot-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.9);opacity:.4}}
+#countdown{font-size:18px;font-weight:900;letter-spacing:3px;background:rgba(0,0,0,.22);padding:4px 12px;border-radius:7px;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.65}}
+.bar-cta{background:#fff;color:var(--red)!important;font-weight:800;font-size:13px;padding:7px 18px;border-radius:20px;transition:.3s;white-space:nowrap}
+.bar-cta:hover{transform:scale(1.07)}
+#bar-close{position:absolute;right:16px;background:none;border:none;color:rgba(255,255,255,.85);font-size:22px;cursor:pointer;transition:.25s}
+#bar-close:hover{transform:rotate(90deg);color:#fff}
+
+/* ===== HERO ===== */
+#hero{
+  min-height:100vh;background:var(--dark);position:relative;overflow:hidden;
+  display:flex;align-items:center;padding-top:44px;
+}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.orb-1{width:500px;height:500px;background:radial-gradient(circle,rgba(230,57,70,.3),transparent 70%);top:-100px;left:-100px;animation:orb1 9s ease-in-out infinite}
+.orb-2{width:350px;height:350px;background:radial-gradient(circle,rgba(230,57,70,.15),transparent 70%);bottom:-80px;right:-80px;animation:orb2 11s ease-in-out infinite}
+@keyframes orb1{0%,100%{transform:translate(0,0)}50%{transform:translate(55px,40px)}}
+@keyframes orb2{0%,100%{transform:translate(0,0)}50%{transform:translate(-45px,-60px)}}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(230,57,70,.05)1px,transparent 1px),linear-gradient(90deg,rgba(230,57,70,.05)1px,transparent 1px);background-size:55px 55px;animation:grid 22s linear infinite}
+@keyframes grid{to{background-position:55px 55px}}
+.hero-inner{position:relative;z-index:2;width:100%;padding:80px 0 70px}
+.hero-flex{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.hero-left{flex:1 1 460px}
+.hero-right{flex:1 1 400px;display:flex;justify-content:center}
+.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(230,57,70,.12);border:1px solid rgba(230,57,70,.4);border-radius:40px;padding:9px 22px;color:var(--red);font-size:13px;font-weight:700;margin-bottom:26px}
+.hero-h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:900;line-height:1.1;letter-spacing:-2px;margin-bottom:22px}
+.hero-h1 em{font-style:normal;color:var(--red);position:relative}
+.hero-h1 em::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;background:var(--red);border-radius:2px}
+.hero-p{font-size:1.05rem;color:var(--text-muted);line-height:1.8;max-width:500px;margin-bottom:32px}
+.hero-p strong{color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:30px;padding:8px 16px;font-size:13px;font-weight:600;transition:.3s}
+.chip:hover{background:rgba(230,57,70,.18);border-color:rgba(230,57,70,.4);transform:translateY(-3px)}
+.chip i{color:var(--green)}
+.play-row{display:flex;align-items:center;gap:18px}
+.play-btn{width:64px;height:64px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;flex-shrink:0;position:relative;box-shadow:0 6px 24px var(--red-shadow);transition:.3s}
+.play-btn:hover{transform:scale(1.15);color:#fff}
+.play-btn::before,.play-btn::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);opacity:0;animation:ripple 2.2s ease-out infinite}
+.play-btn::after{animation-delay:1.1s}
+@keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+/* Hero image */
+.hero-img-wrap{position:relative;width:100%;max-width:480px}
+.hero-img-frame{border-radius:22px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.65)}
+.hero-img-frame img{width:100%;object-fit:cover}
+.img-badge{position:absolute;bottom:24px;left:-30px;background:#fff;border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);animation:float-a 4s ease-in-out infinite;z-index:3}
+@keyframes float-a{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.img-badge-num{font-size:1.9rem;font-weight:900;color:var(--red);line-height:1}
+.img-badge-lbl{font-size:12px;color:#555;line-height:1.4;font-weight:500}
+.img-badge-sep{width:1px;height:36px;background:#ddd}
+.img-badge-2{position:absolute;top:28px;right:-20px;background:var(--red);border-radius:14px;padding:12px 18px;color:#fff;font-size:13px;font-weight:600;animation:float-b 5s ease-in-out infinite;z-index:3;box-shadow:0 12px 36px var(--red-shadow)}
+@keyframes float-b{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.img-badge-2 span{font-size:1.5rem;font-weight:900;display:block}
+
+/* ===== VSL ===== */
+#vsl{background:#060606;padding:80px 24px;text-align:center}
+.vsl-badge{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:6px 18px;border-radius:20px;margin-bottom:16px;letter-spacing:2px;text-transform:uppercase;animation:badge-pulse 2s ease-in-out infinite}
+@keyframes badge-pulse{0%,100%{box-shadow:0 0 0 0 rgba(230,57,70,.5)}50%{box-shadow:0 0 0 14px rgba(230,57,70,0)}}
+.vsl-h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:8px}
+.vsl-sub{color:#666;margin-bottom:36px}
+.vsl-frame{max-width:860px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.8)}
+.vsl-frame iframe{width:100%;height:480px;border:none;display:block}
+
+/* ===== SERVICES ===== */
+#services{background:var(--grey);padding:80px 24px;color:#111}
+#services .section-h2{color:#0a0000}
+#services .section-p{color:#555;max-width:500px;font-size:15px;line-height:1.75;margin-bottom:28px}
+.services-flex{display:flex;flex-wrap:wrap;gap:50px;align-items:flex-start}
+.services-left{flex:1 1 440px}
+.services-right{flex:1 1 360px}
+.acc-item{background:#fff;border-radius:14px;margin-bottom:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:.3s}
+.acc-item:hover{box-shadow:0 8px 28px rgba(230,57,70,.1);transform:translateX(4px)}
+.acc-btn{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;color:#111;transition:.3s}
+.acc-btn:hover,.acc-btn.open{color:var(--red)}
+.acc-icon{width:30px;height:30px;background:rgba(230,57,70,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--red);font-size:12px;transition:.3s}
+.acc-btn.open .acc-icon{transform:rotate(45deg);background:var(--red);color:#fff}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.acc-body.open{max-height:240px}
+.acc-body-inner{padding:4px 20px 20px;font-size:14px;color:#444;line-height:1.75}
+.svc-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;padding:10px 20px;border-radius:10px;margin-top:12px;transition:.3s;color:#fff}
+.svc-link:hover{transform:translateX(6px);color:#fff}
+.svc-red{background:var(--red);box-shadow:0 6px 18px var(--red-shadow)}
+.svc-blue{background:#1a73e8;box-shadow:0 6px 18px rgba(26,115,232,.35)}
+.svc-green{background:#0e9f6e;box-shadow:0 6px 18px rgba(14,159,110,.35)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;padding:10px 18px;border-radius:30px;color:#fff;transition:.3s}
+.pill:hover{transform:translateY(-5px);opacity:.9;color:#fff}
+.pill-red{background:var(--red)}
+.pill-green{background:#0e9f6e}
+.pill-blue{background:#1a73e8}
+.pill-dark{background:#111}
+.pill-dkred{background:#8b1010}
+/* Service images grid */
+.img-grid{display:flex;gap:10px;align-items:flex-start}
+.img-big{width:58%;border-radius:14px;object-fit:cover;height:360px}
+.img-col{display:flex;flex-direction:column;gap:8px;flex:1}
+.img-col img{width:100%;height:80px;object-fit:cover;border-radius:10px;transition:.3s}
+.img-col img:hover{transform:scale(1.05);box-shadow:0 6px 20px var(--red-shadow)}
+
+/* ===== GARANTIE ===== */
+#garantie{background:linear-gradient(140deg,#060000,#150000,#060000);padding:90px 24px;text-align:center;position:relative;overflow:hidden}
+#garantie::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 45% 60% at 15% 50%,rgba(230,57,70,.1),transparent 55%),radial-gradient(ellipse 40% 50% at 85% 20%,rgba(230,57,70,.07),transparent 55%);pointer-events:none}
+.g-inner{position:relative;z-index:2}
+.shield-wrap{position:relative;display:inline-block;margin-bottom:28px}
+.shield-svg{width:120px;height:120px;filter:drop-shadow(0 0 24px rgba(230,57,70,.6));animation:shield 3.5s ease-in-out infinite}
+@keyframes shield{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+.shield-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(230,57,70,.18),transparent 70%);animation:ring 2.2s ease-in-out infinite}
+@keyframes ring{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.5}50%{transform:translate(-50%,-50%) scale(1.35);opacity:1}}
+.g-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.3);color:var(--red);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 20px;border-radius:30px;margin-bottom:20px}
+.g-h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;margin-bottom:16px;line-height:1.15}
+.g-p{font-size:1rem;color:var(--text-muted);max-width:540px;margin:0 auto 40px;line-height:1.8}
+.g-cards{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-bottom:36px}
+.g-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px 26px;display:flex;align-items:flex-start;gap:14px;min-width:220px;max-width:280px;text-align:left;transition:.4s}
+.g-card:hover{background:rgba(230,57,70,.1);border-color:rgba(230,57,70,.4);transform:translateY(-10px)}
+.g-icon{width:46px;height:46px;background:var(--red);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;flex-shrink:0;transition:.35s}
+.g-card:hover .g-icon{transform:rotate(12deg) scale(1.15)}
+.g-card h6{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px}
+.g-card p{font-size:12px;color:rgba(255,255,255,.5);line-height:1.55}
+.g-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.g-badge{display:flex;align-items:center;gap:7px;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.22);color:#fff;font-size:13px;font-weight:600;padding:8px 18px;border-radius:30px;transition:.3s}
+.g-badge:hover{background:rgba(230,57,70,.22);transform:translateY(-3px)}
+.g-badge i{color:var(--red)}
+
+/* ===== TÉMOIGNAGES ===== */
+#testi{background:#f8f8f8;padding:90px 24px;color:#111}
+.testi-header{text-align:center;margin-bottom:50px}
+.testi-tag{color:var(--red);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;margin-bottom:12px}
+.testi-tag::before,.testi-tag::after{content:'';width:28px;height:2px;background:var(--red)}
+.testi-h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:#0a0000;margin-bottom:10px}
+.testi-sub{color:#666;font-size:15px;max-width:500px;margin:0 auto}
+/* Google badge */
+.google-wrap{display:flex;justify-content:center;margin-bottom:50px}
+.google-badge{display:inline-flex;align-items:center;gap:16px;background:#fff;border:1px solid #e0e0e0;border-radius:18px;padding:16px 28px;box-shadow:0 4px 20px rgba(0,0,0,.08);flex-wrap:wrap;justify-content:center}
+.google-logo{width:34px;height:34px;flex-shrink:0}
+.google-score{font-size:2.3rem;font-weight:900;color:#111;line-height:1}
+.google-stars{color:#FBBC04;font-size:16px}
+.google-count{font-size:12px;color:#888;font-weight:500}
+.google-sep{width:1px;height:40px;background:#e5e5e5}
+.google-cta{display:inline-flex;align-items:center;gap:7px;background:var(--red);color:#fff!important;font-size:13px;font-weight:700;padding:10px 20px;border-radius:10px;transition:.3s;box-shadow:0 6px 18px var(--red-shadow)}
+.google-cta:hover{transform:translateY(-3px)}
+.google-cta-outline{background:#fff;color:var(--red)!important;border:2px solid var(--red)}
+/* Carousel */
+.carousel-outer{max-width:1180px;margin:0 auto;overflow:hidden}
+.carousel-track{display:flex;gap:22px;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.t-card{flex:0 0 calc(33.333% - 15px);background:#fff;border-radius:18px;padding:26px;box-shadow:0 3px 20px rgba(0,0,0,.06);border:1px solid #f0f0f0;transition:.3s;position:relative}
+.t-card:hover{transform:translateY(-7px);box-shadow:0 14px 44px rgba(230,57,70,.1)}
+.t-service{display:inline-block;background:rgba(230,57,70,.08);color:var(--red);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:12px;letter-spacing:.5px;text-transform:uppercase}
+.t-quote{font-size:2.8rem;color:var(--red);line-height:1;margin-bottom:10px;font-family:Georgia,serif}
+.t-text{font-size:14px;color:#444;line-height:1.75;font-style:italic;margin-bottom:20px}
+.t-footer{display:flex;align-items:center;gap:12px}
+.t-avatar{width:44px;height:44px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;flex-shrink:0}
+.t-name{font-size:14px;font-weight:700;color:#111}
+.t-loc{font-size:12px;color:#888}
+.t-stars{color:#FBBC04;font-size:12px}
+.t-glogo{position:absolute;top:18px;right:18px;width:18px;height:18px}
+.carousel-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:36px}
+.nav-btn{width:46px;height:46px;background:#fff;border:2px solid var(--red);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--red);font-size:15px;transition:.3s;box-shadow:0 3px 14px rgba(230,57,70,.12)}
+.nav-btn:hover{background:var(--red);color:#fff;transform:scale(1.1)}
+.dots{display:flex;gap:7px}
+.dot{width:8px;height:8px;border-radius:50%;background:#ddd;cursor:pointer;transition:.3s}
+.dot.active{background:var(--red);width:22px;border-radius:4px}
+
+/* ===== STATS BAR ===== */
+#stats{background:var(--dark);padding:55px 24px}
+.stats-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;border:1px solid rgba(230,57,70,.2);border-radius:22px;overflow:hidden}
+.stat-item{flex:1 1 180px;padding:32px 24px;text-align:center;position:relative;transition:.3s}
+.stat-item:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;bottom:20%;width:1px;background:rgba(230,57,70,.2)}
+.stat-item:hover{background:rgba(230,57,70,.06)}
+.stat-icon{font-size:26px;color:var(--red);margin-bottom:10px}
+.stat-num{font-size:2.3rem;font-weight:900;color:var(--red);line-height:1;margin-bottom:5px}
+.stat-lbl{font-size:13px;color:var(--text-muted);font-weight:600}
+
+/* ===== CTA SECTION ===== */
+#cta{background:linear-gradient(140deg,#060000,#150000,#060000);padding:80px 24px;position:relative;overflow:hidden}
+.cta-card{display:flex;flex-wrap:wrap;background:rgba(255,255,255,.04);border:1px solid rgba(230,57,70,.18);border-radius:26px;overflow:hidden;box-shadow:0 36px 90px rgba(0,0,0,.6);transition:.4s;max-width:1100px;margin:0 auto}
+.cta-card:hover{transform:translateY(-5px)}
+.cta-img-col{flex:0 0 340px;position:relative;overflow:hidden;min-height:380px}
+.cta-img-col img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.cta-card:hover .cta-img-col img{transform:scale(1.06)}
+.cta-img-col::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 50%,rgba(6,0,0,.6) 100%)}
+.cta-float-badge{position:absolute;bottom:20px;left:20px;z-index:3;background:rgba(230,57,70,.92);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;animation:float-a 4s ease-in-out infinite}
+.cta-float-badge .num{font-size:1.6rem;font-weight:900;color:#fff;line-height:1}
+.cta-float-badge .lbl{font-size:11px;color:rgba(255,255,255,.85);font-weight:600;line-height:1.4}
+.cta-content{flex:1 1 340px;padding:48px 44px;display:flex;flex-direction:column;justify-content:center;gap:0}
+.cta-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(230,57,70,.12);border:1px solid rgba(230,57,70,.35);color:var(--red);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 16px;border-radius:30px;margin-bottom:20px;align-self:flex-start;animation:badge-pulse 2s ease-in-out infinite}
+.cta-h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;line-height:1.15;margin-bottom:16px}
+.phone-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.phone-icon{width:46px;height:46px;background:var(--red);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0;animation:ring-pulse 2.5s ease-in-out infinite}
+@keyframes ring-pulse{0%,100%{box-shadow:0 6px 22px var(--red-shadow)}50%{box-shadow:0 6px 36px rgba(230,57,70,.8),0 0 0 8px rgba(230,57,70,.1)}}
+.phone-num{font-size:1.4rem;font-weight:800;letter-spacing:1px}
+.cta-p{font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:28px;max-width:400px}
+.cta-p strong{color:rgba(255,255,255,.9)}
+.cta-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.mini-stats{display:flex;flex-wrap:wrap;border:1px solid rgba(255,255,255,.07);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.03)}
+.mini-stat{flex:1 1 120px;padding:20px 22px;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;transition:.3s}
+.mini-stat:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;bottom:20%;width:1px;background:rgba(255,255,255,.07)}
+.mini-stat:hover{background:rgba(230,57,70,.07)}
+.mini-stat .num{font-size:2rem;font-weight:900;color:var(--red);line-height:1}
+.mini-stat .lbl{font-size:12px;color:var(--text-muted);font-weight:600;text-align:center}
+
+/* ===== FORM ===== */
+#form-section{background:linear-gradient(140deg,#060000,#150000,#060000);padding:0 24px 80px}
+.form-box{max-width:1100px;margin:0 auto}
+.form-divider{display:flex;align-items:center;gap:14px;margin-bottom:36px;padding-top:60px}
+.form-divider::before,.form-divider::after{content:'';flex:1;height:1px;background:rgba(230,57,70,.2)}
+.form-label-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(230,57,70,.12);border:1px solid rgba(230,57,70,.35);color:var(--red);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 16px;border-radius:30px;white-space:nowrap}
+.form-title{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;text-align:center;margin-bottom:8px}
+.form-sub{font-size:14px;color:var(--text-muted);text-align:center;margin-bottom:36px}
+#contact-form{background:rgba(255,255,255,.04);border:1px solid rgba(230,57,70,.18);border-radius:22px;padding:36px 32px;box-shadow:0 28px 70px rgba(0,0,0,.5)}
+.form-row{display:flex;gap:14px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:7px;flex:1}
+.form-group label{font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}
+.form-group label span{color:var(--red)}
+.input-wrap{position:relative}
+.input-wrap i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:rgba(230,57,70,.6);font-size:13px;pointer-events:none}
+.input-wrap input,.input-wrap select{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 12px 12px 38px;color:#fff;font-family:'Poppins',sans-serif;font-size:14px;outline:none;transition:.3s;appearance:none}
+.input-wrap input::placeholder{color:rgba(255,255,255,.3)}
+.input-wrap input:focus,.input-wrap select:focus{border-color:rgba(230,57,70,.6);box-shadow:0 0 0 3px rgba(230,57,70,.15);background:rgba(255,255,255,.09)}
+.input-wrap select option{background:#1a0000;color:#fff}
+.submit-btn{width:100%;background:var(--red);color:#fff;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;padding:15px;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:6px;box-shadow:0 7px 25px var(--red-shadow);transition:.3s}
+.submit-btn:hover{transform:translateY(-3px);box-shadow:0 14px 36px var(--red-shadow)}
+.submit-btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
+.form-privacy{text-align:center;margin-top:12px;font-size:12px;color:rgba(255,255,255,.35)}
+.form-privacy i{color:var(--red);margin-right:4px}
+#form-msg{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:600;display:none;text-align:center}
+#form-msg.success{background:rgba(37,211,102,.15);border:1px solid rgba(37,211,102,.4);color:#25D366}
+#form-msg.error{background:rgba(230,57,70,.15);border:1px solid rgba(230,57,70,.4);color:var(--red)}
+
+/* ===== FINAL CTA ===== */
+#final-cta{background:var(--red);padding:65px 24px;text-align:center;position:relative;overflow:hidden}
+#final-cta::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.final-inner{position:relative;z-index:2}
+.final-h2{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:900;color:#fff;margin-bottom:14px;line-height:1.2}
+.final-p{color:rgba(255,255,255,.82);font-size:1rem;max-width:480px;margin:0 auto 32px;line-height:1.75}
+.final-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn-white{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--red)!important;font-family:'Poppins',sans-serif;font-weight:800;font-size:15px;padding:15px 30px;border-radius:12px;box-shadow:0 7px 24px rgba(0,0,0,.2);transition:.3s}
+.btn-white:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.3);color:var(--red)!important}
+
+/* ===== WA FLOAT ===== */
+#wa-float{position:fixed;bottom:26px;left:26px;z-index:99999;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#wa-bubble{background:#fff;color:#111;font-size:13px;font-weight:600;padding:9px 14px;border-radius:12px 12px 12px 2px;box-shadow:0 3px 16px rgba(0,0,0,.1);white-space:nowrap;opacity:0;transform:translateX(-8px);transition:.3s;pointer-events:none}
+#wa-float:hover #wa-bubble{opacity:1;transform:translateX(0)}
+#wa-btn{width:60px;height:60px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 5px 24px rgba(37,211,102,.5);transition:.3s;position:relative}
+#wa-btn:hover{transform:scale(1.1) translateY(-4px);color:#fff}
+#wa-btn::before,#wa-btn::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--green);opacity:0;animation:wa-ripple 2s ease-out infinite}
+#wa-btn::after{animation-delay:1s}
+@keyframes wa-ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+#wa-notif{position:absolute;top:-3px;right:-3px;width:16px;height:16px;background:var(--red);border-radius:50%;border:2px solid #fff;animation:wa-bounce 1.5s ease-in-out infinite}
+@keyframes wa-bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:991px){.hero-right{display:none}}
+@media(max-width:860px){
+  .cta-img-col{flex:1 1 100%;min-height:240px}
+  .cta-content{padding:32px 24px}
+  .mini-stat:not(:last-child)::after{display:none}
+}
+@media(max-width:768px){
+  .vsl-frame iframe{height:220px!important}
+  .img-grid{flex-direction:column}
+  .img-big{width:100%;height:220px}
+  .t-card{flex:0 0 100%}
+  .stat-item:not(:last-child)::after{display:none}
+  .google-sep{display:none}
+}
+@media(max-width:600px){
+  .form-row{flex-direction:column;gap:0}
+  #contact-form{padding:24px 18px}
+  #wa-float{bottom:16px;left:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== URGENCY BAR ===== -->
+<div id="urgency-bar">
+  <div class="pulse-dot"></div>
+  <span>Offre limitée — Places disponibles cette semaine seulement&nbsp;!</span>
+  <span id="countdown">15:00</span>
+  <a class="bar-cta" href="https://wa.me/+213770292137?text=Bonjour%20Trip%20Sun%2C%20je%20veux%20profiter%20de%20l%27offre%20urgente." target="_blank" rel="noopener">Réserver maintenant</a>
+  <button id="bar-close" aria-label="Fermer">&times;</button>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="grid-bg"></div>
+  <div id="hero-particles"></div>
+  <div class="hero-inner">
+    <div class="container">
+      <div class="hero-flex">
+        <div class="hero-left">
+          <div class="badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#E63946"><path d="M11.5 2C11 4.5 9 6 7 6.5L8 8C6 8.5 4 10 3 12l3-1-1 3 2-1 1 3 4-2v5h2v-5l4 2 1-3 2 1-1-3 3 1c-1-2-3-3.5-5-4l1-1.5C13 5.5 12 4 11.5 2z"/></svg>
+            +1&nbsp;000 clients accompagnés avec succès
+          </div>
+          <h1 class="hero-h1">Immigrez au Canada<br><em>sans stress</em><br>— nous gérons tout</h1>
+          <p class="hero-p">Des milliers d'Algériens ont déjà réalisé leur rêve grâce à Trip Sun. Visa, emploi, immigration — un accompagnement complet, rapide et personnalisé. <strong>Votre projet commence ici.</strong></p>
+          <div class="btns">
+            <a class="btn btn-red" href="https://tripsunevasion.com/evaluation-immigration/"><i class="fas fa-rocket"></i> Démarrer mon évaluation</a>
+            <a class="btn btn-wa" href="https://wa.me/+213770292137?text=Bonjour%20Trip%20Sun%2C%20je%20souhaite%20d%C3%A9marrer%20mon%20projet." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Parler à un conseiller</a>
+          </div>
+          <div class="chips">
+            <div class="chip"><i class="fas fa-check-circle"></i> +1000 clients satisfaits</div>
+            <div class="chip"><i class="fas fa-check-circle"></i> Accompagnement personnalisé</div>
+            <div class="chip"><i class="fas fa-check-circle"></i> Résultats prouvés</div>
+          </div>
+          <div class="play-row">
+            <a class="play-btn" href="#vsl"><i class="fas fa-play"></i></a>
+            <div>
+              <p style="font-weight:700;margin-bottom:3px">Regarder la vidéo de présentation</p>
+              <span style="font-size:13px;color:var(--red);font-weight:600">Durée : 01 minute</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-img-wrap">
+            <div class="hero-img-frame">
+              <img src="https://tripsunevasion.com/wp-content/uploads/2025/06/coup-moyen-femme-travaillant-dans-le-bureau-d-une-agence-de-voyage-scaled.jpg" alt="Trip Sun" loading="lazy">
+            </div>
+            <div class="img-badge">
+              <div>
+                <div class="img-badge-num">1K+</div>
+                <div class="img-badge-lbl">Clients<br>accompagnés</div>
+              </div>
+              <div class="img-badge-sep"></div>
+              <i class="fas fa-star" style="font-size:26px;color:#E63946"></i>
+            </div>
+            <div class="img-badge-2"><span>98%</span> Taux de<br>satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VSL ===== -->
+<section id="vsl">
+  <div class="vsl-badge"><i class="fas fa-video"></i>&nbsp;Présentation</div>
+  <h2 class="vsl-h2">Découvrez comment Trip Sun vous aide<br><span class="red">à immigrer au Canada</span></h2>
+  <p class="vsl-sub">Regardez notre vidéo de présentation complète</p>
+  <div class="vsl-frame">
+    <iframe src="https://www.youtube.com/embed/cX1wuHn7fGU?controls=0&modestbranding=1&rel=0&showinfo=0" title="Trip Sun" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="container">
+    <div class="services-flex">
+      <div class="services-left">
+        <p class="section-tag">Nos services</p>
+        <h2 class="section-h2" style="color:#0a0000">Commencez votre parcours dès maintenant&nbsp;!</h2>
+        <p class="section-p">Nous vous accompagnons dans chaque étape de votre projet d'immigration au Canada. Évaluation, candidature, visa ou invitation — un service complet et personnalisé.</p>
+        <div id="accordion">
+          <div class="acc-item">
+            <button class="acc-btn" onclick="toggleAcc(this)" type="button">
+              <span>Évaluation préliminaire d'immigration – Canada</span>
+              <span class="acc-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-body-inner">
+                Une évaluation personnalisée de votre profil pour déterminer vos chances d'admissibilité à un programme d'immigration (Entrée Express, Québec, etc.).<br>
+                <a class="svc-link svc-red" href="https://tripsunevasion.com/evaluation-immigration/"><i class="fas fa-clipboard-list"></i> Démarrer mon évaluation <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" onclick="toggleAcc(this)" type="button">
+              <span>Recherche d'emploi au Canada</span>
+              <span class="acc-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-body-inner">
+                Création de votre dossier professionnel selon les standards canadiens et recherche d'emploi ciblée, stratégique et 100&nbsp;% personnalisée.<br>
+                <a class="svc-link svc-blue" href="https://tripsunevasion.com/recherche-emploi-canada/"><i class="fas fa-briefcase"></i> Trouver un emploi au Canada <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" onclick="toggleAcc(this)" type="button">
+              <span>Accompagnement Visa Touristique – Canada</span>
+              <span class="acc-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-body-inner">
+                Vous voulez voyager au Canada ? Nous préparons toute la procédure à votre place, étape par étape.<br>
+                <a class="svc-link svc-green" href="https://tripsunevasion.com/visa-touristique-canada/"><i class="fas fa-plane"></i> Obtenir mon visa touristique <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" onclick="toggleAcc(this)" type="button">
+              <span>Lettre d'invitation professionnelle – Canada</span>
+              <span class="acc-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-body-inner">
+                Lettre d'invitation professionnelle émise par notre partenaire canadien pour augmenter vos chances d'obtention de visa.<br>
+                <a class="svc-link svc-red" href="https://tripsunevasion.com/lettre-invitation-canada/"><i class="fas fa-file-alt"></i> Obtenir une lettre d'invitation <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pills">
+          <a class="pill pill-red" href="https://tripsunevasion.com/evaluation-immigration/"><i class="fas fa-clipboard-list"></i> Évaluation</a>
+          <a class="pill pill-green" href="https://tripsunevasion.com/visa-touristique-canada/"><i class="fas fa-plane"></i> Visa</a>
+          <a class="pill pill-blue" href="https://tripsunevasion.com/recherche-emploi-canada/"><i class="fas fa-briefcase"></i> Emploi</a>
+          <a class="pill pill-dkred" href="https://tripsunevasion.com/lettre-invitation-canada/"><i class="fas fa-file-alt"></i> Invitation</a>
+          <a class="pill pill-dark" href="https://tripsunevasion.com/contact/"><i class="fas fa-phone"></i> Contact</a>
+        </div>
+      </div>
+      <div class="services-right">
+        <div class="img-grid">
+          <img class="img-big" src="https://tripsunevasion.com/wp-content/uploads/2025/06/celebration-de-la-fete-du-canada-avec-le-symbole-de-la-feuille-d-erable-scaled.jpg" alt="Canada" loading="lazy">
+          <div class="img-col">
+            <img src="https://tripsunevasion.com/wp-content/uploads/2025/06/vue-sur-la-rue-de-toronto-scaled.jpg" alt="Toronto" loading="lazy">
+            <img src="https://tripsunevasion.com/wp-content/uploads/2025/06/toronto-scaled.jpg" alt="Toronto" loading="lazy">
+            <img src="https://tripsunevasion.com/wp-content/uploads/2025/06/canada_services-scaled.jpg" alt="Services" loading="lazy">
+            <img src="https://tripsunevasion.com/wp-content/uploads/2025/06/celebration-scaled.jpg" alt="Canada" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GARANTIE ===== -->
+<section id="garantie">
+  <div class="container g-inner">
+    <div class="shield-wrap">
+      <div class="shield-ring"></div>
+      <svg class="shield-svg" viewBox="0 0 100 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E63946"/><stop offset="100%" stop-color="#b02030"/></linearGradient></defs>
+        <path d="M50 5 L90 20 L90 55 C90 80 70 100 50 110 C30 100 10 80 10 55 L10 20 Z" fill="url(#sg)" opacity=".18"/>
+        <path d="M50 5 L90 20 L90 55 C90 80 70 100 50 110 C30 100 10 80 10 55 L10 20 Z" fill="none" stroke="#E63946" stroke-width="2.5"/>
+        <path d="M32 57 L44 69 L68 44" stroke="#E63946" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="g-tag"><i class="fas fa-shield-alt"></i> Notre engagement blindé</div>
+    <h2 class="g-h2">Votre satisfaction,<br><span class="red">garantie à 100&nbsp;%</span></h2>
+    <p class="g-p">Chez Trip Sun, chaque client est accompagné avec le même niveau d'exigence. Nous nous engageons à mettre tout en œuvre pour maximiser vos chances — ou nous recommençons gratuitement.</p>
+    <div class="g-cards">
+      <div class="g-card"><div class="g-icon"><i class="fas fa-redo"></i></div><div><h6>Reprise gratuite</h6><p>Si votre dossier est refusé, nous analysons et recommençons sans frais supplémentaires.</p></div></div>
+      <div class="g-card"><div class="g-icon"><i class="fas fa-user-tie"></i></div><div><h6>Conseiller dédié</h6><p>Un expert attitré vous accompagne du premier contact jusqu'à votre arrivée au Canada.</p></div></div>
+      <div class="g-card"><div class="g-icon"><i class="fas fa-lock"></i></div><div><h6>Données sécurisées</h6><p>Vos documents sont traités avec confidentialité absolue. Aucune fuite, aucun risque.</p></div></div>
+    </div>
+    <div class="g-badges">
+      <div class="g-badge"><i class="fas fa-check"></i> +1000 clients accompagnés</div>
+      <div class="g-badge"><i class="fas fa-check"></i> Équipe certifiée</div>
+      <div class="g-badge"><i class="fas fa-check"></i> Résultats prouvés</div>
+      <div class="g-badge"><i class="fas fa-check"></i> Sans risque pour vous</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TÉMOIGNAGES ===== -->
+<section id="testi">
+  <div class="container testi-header">
+    <div class="testi-tag">Témoignages</div>
+    <h2 class="testi-h2">Ce que disent nos <span class="red">clients</span></h2>
+    <p class="testi-sub">Plus de 1 000 familles algériennes ont fait confiance à Trip Sun pour réaliser leur projet d'immigration au Canada.</p>
+  </div>
+  <div class="container google-wrap">
+    <div class="google-badge">
+      <svg class="google-logo" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+      <div>
+        <div class="google-score">4.8</div>
+        <div class="google-stars">★★★★★</div>
+        <div class="google-count">Basé sur les avis Google</div>
+      </div>
+      <div class="google-sep"></div>
+      <a class="google-cta" href="https://share.google/Ktw3oc8iGZSN9SeVa" target="_blank" rel="noopener"><i class="fas fa-star"></i> Voir les avis</a>
+      <a class="google-cta google-cta-outline" href="https://share.google/Ktw3oc8iGZSN9SeVa" target="_blank" rel="noopener"><i class="fas fa-edit"></i> Laisser un avis</a>
+    </div>
+  </div>
+  <!-- Carousel -->
+  <div class="container">
+    <div class="carousel-outer">
+      <div class="carousel-track" id="carousel-track">
+        <div class="t-card">
+          <div class="t-service">Évaluation Immigration</div>
+          <div class="t-quote">"</div>
+          <p class="t-text">Trip Sun a transformé mon rêve en réalité. En quelques semaines, mon dossier était complet et mon visa approuvé. Une équipe sérieuse, disponible et vraiment professionnelle.</p>
+          <div class="t-footer"><div class="t-avatar">KA</div><div><div class="t-name">Karim Amrani</div><div class="t-loc">Alger → Canada 🍁</div><div class="t-stars">★★★★★</div></div></div>
+          <svg class="t-glogo" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        </div>
+        <div class="t-card">
+          <div class="t-service">Visa Touristique Canada</div>
+          <div class="t-quote">"</div>
+          <p class="t-text">J'avais essayé seule avant et mon visa avait été refusé. Avec Trip Sun, tout a été géré parfaitement. Mon visa a été accepté en 3 semaines. Je recommande à 100%.</p>
+          <div class="t-footer"><div class="t-avatar">SB</div><div><div class="t-name">Sara Benali</div><div class="t-loc">Oran → Montréal 🍁</div><div class="t-stars">★★★★★</div></div></div>
+          <svg class="t-glogo" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        </div>
+        <div class="t-card">
+          <div class="t-service">Recherche d'emploi</div>
+          <div class="t-quote">"</div>
+          <p class="t-text">Grâce à Trip Sun j'ai trouvé un employeur canadien en moins de 2 mois. Le CV et la lettre de motivation qu'ils ont préparés étaient excellents. Service au top !</p>
+          <div class="t-footer"><div class="t-avatar">MH</div><div><div class="t-name">Mohamed Hamidi</div><div class="t-loc">Constantine → Toronto 🍁</div><div class="t-stars">★★★★★</div></div></div>
+          <svg class="t-glogo" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        </div>
+        <div class="t-card">
+          <div class="t-service">Lettre d'invitation</div>
+          <div class="t-quote">"</div>
+          <p class="t-text">La lettre d'invitation professionnelle a fait toute la différence pour mon dossier. Équipe réactive, très sérieuse et honnête. Je referai appel à eux sans hésiter.</p>
+          <div class="t-footer"><div class="t-avatar">NA</div><div><div class="t-name">Nadia Aouad</div><div class="t-loc">Sétif → Ottawa 🍁</div><div class="t-stars">★★★★★</div></div></div>
+          <svg class="t-glogo" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        </div>
+        <div class="t-card">
+          <div class="t-service">Entrée Express</div>
+          <div class="t-quote">"</div>
+          <p class="t-text">Processus clair, transparent et efficace. Mon conseiller m'a guidé à chaque étape sans jamais me laisser seul. Aujourd'hui je suis au Canada grâce à Trip Sun !</p>
+          <div class="t-footer"><div class="t-avatar">YK</div><div><div class="t-name">Yacine Khelif</div><div class="t-loc">Annaba → Vancouver 🍁</div><div class="t-stars">★★★★★</div></div></div>
+          <svg class="t-glogo" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        </div>
+        <div class="t-card">
+          <div class="t-service">Visa Touristique</div>
+          <div class="t-quote">"</div>
+          <p class="t-text">Service impeccable ! L'équipe m'a accompagnée avec patience et professionnalisme. Mon visa obtenu rapidement et sans stress. Merci infiniment Trip Sun !</p>
+          <div class="t-footer"><div class="t-avatar">LM</div><div><div class="t-name">Lamia Mansouri</div><div class="t-loc">Tlemcen → Calgary 🍁</div><div class="t-stars">★★★★★</div></div></div>
+          <svg class="t-glogo" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-nav">
+      <button class="nav-btn" id="prev-btn" aria-label="Précédent"><i class="fas fa-chevron-left"></i></button>
+      <div class="dots" id="carousel-dots"></div>
+      <button class="nav-btn" id="next-btn" aria-label="Suivant"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section id="stats">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-num" data-target="1000">0</div><div class="stat-lbl">Clients accompagnés</div></div>
+    <div class="stat-item"><div class="stat-icon"><i class="fas fa-star"></i></div><div class="stat-num">4.8★</div><div class="stat-lbl">Note Google</div></div>
+    <div class="stat-item"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div class="stat-num" data-target="98">0</div><div class="stat-lbl">Taux de satisfaction</div></div>
+    <div class="stat-item"><div class="stat-icon"><i class="fas fa-globe"></i></div><div class="stat-num" data-target="5">0</div><div class="stat-lbl">Années d'expérience</div></div>
+    <div class="stat-item"><div class="stat-icon"><i class="fab fa-whatsapp"></i></div><div class="stat-num">24/7</div><div class="stat-lbl">Support disponible</div></div>
+  </div>
+</section>
+
+<!-- ===== CTA SECTION ===== -->
+<section id="cta">
+  <div class="cta-card">
+    <div class="cta-img-col">
+      <img src="https://tripsunevasion.com/wp-content/uploads/2025/06/voyages-scaled.jpg" alt="Trip Sun" loading="lazy">
+      <div class="cta-float-badge"><div><div class="num">98%</div><div class="lbl">Taux de<br>satisfaction</div></div><i class="fas fa-star" style="font-size:20px;color:#fff"></i></div>
+    </div>
+    <div class="cta-content">
+      <div class="cta-tag"><i class="fas fa-headset"></i> Contactez-nous</div>
+      <h2 class="cta-h2">Parlons de<br><span class="red">votre projet</span></h2>
+      <div class="phone-row">
+        <div class="phone-icon"><i class="fas fa-phone"></i></div>
+        <div class="phone-num">+213 770 29 21 37</div>
+      </div>
+      <p class="cta-p">N'hésitez pas à nous appeler directement ou à remplir le formulaire ci-dessous. <strong>Notre équipe vous rappellera dans les plus brefs délais !</strong></p>
+      <div class="cta-btns">
+        <a class="btn btn-red" href="https://tripsunevasion.com/contact_nous/"><i class="fas fa-paper-plane"></i> Nous contacter</a>
+        <a class="btn btn-wa" href="https://wa.me/+213770292137?text=Bonjour%20Trip%20Sun%2C%20je%20souhaite%20en%20savoir%20plus." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+      <div class="mini-stats">
+        <div class="mini-stat"><div class="num" data-target="1000">0+</div><div class="lbl">Dossiers traités</div></div>
+        <div class="mini-stat"><div class="num" data-target="1000">0+</div><div class="lbl">Clients satisfaits</div></div>
+        <div class="mini-stat"><div class="num">98%</div><div class="lbl">Taux de réussite</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORM ===== -->
+<section id="form-section">
+  <div class="form-box">
+    <div class="form-divider"><div class="form-label-pill"><i class="fas fa-paper-plane"></i> Formulaire de contact</div></div>
+    <h2 class="form-title">Démarrez votre projet<br><span class="red">d'immigration aujourd'hui</span></h2>
+    <p class="form-sub">Remplissez le formulaire — notre équipe vous contacte sous 24h</p>
+    <form id="contact-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom <span>*</span></label>
+          <div class="input-wrap"><i class="fas fa-user"></i><input type="text" name="prenom" placeholder="Votre prénom" required></div>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp <span>*</span></label>
+          <div class="input-wrap"><i class="fab fa-whatsapp"></i><input type="tel" name="whatsapp" placeholder="+213 7XX XX XX XX" required></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email <span>*</span></label>
+          <div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" name="email" placeholder="votre@email.com" required></div>
+        </div>
+        <div class="form-group">
+          <label>Wilaya <span>*</span></label>
+          <div class="input-wrap">
+            <i class="fas fa-map-marker-alt"></i>
+            <select name="wilaya" required>
+              <option value="" disabled selected>Sélectionnez</option>
+              <option>01 - Adrar</option><option>02 - Chlef</option><option>03 - Laghouat</option><option>04 - Oum El Bouaghi</option><option>05 - Batna</option><option>06 - Béjaïa</option><option>07 - Biskra</option><option>08 - Béchar</option><option>09 - Blida</option><option>10 - Bouira</option><option>11 - Tamanrasset</option><option>12 - Tébessa</option><option>13 - Tlemcen</option><option>14 - Tiaret</option><option>15 - Tizi Ouzou</option><option>16 - Alger</option><option>17 - Djelfa</option><option>18 - Jijel</option><option>19 - Sétif</option><option>20 - Saïda</option><option>21 - Skikda</option><option>22 - Sidi Bel Abbès</option><option>23 - Annaba</option><option>24 - Guelma</option><option>25 - Constantine</option><option>26 - Médéa</option><option>27 - Mostaganem</option><option>28 - M'Sila</option><option>29 - Mascara</option><option>30 - Ouargla</option><option>31 - Oran</option><option>32 - El Bayadh</option><option>33 - Illizi</option><option>34 - Bordj Bou Arréridj</option><option>35 - Boumerdès</option><option>36 - El Tarf</option><option>37 - Tindouf</option><option>38 - Tissemsilt</option><option>39 - El Oued</option><option>40 - Khenchela</option><option>41 - Souk Ahras</option><option>42 - Tipaza</option><option>43 - Mila</option><option>44 - Aïn Defla</option><option>45 - Naâma</option><option>46 - Aïn Témouchent</option><option>47 - Ghardaïa</option><option>48 - Relizane</option><option>49 - El M'Ghair</option><option>50 - El Menia</option><option>51 - Ouled Djellal</option><option>52 - Bordj Badji Mokhtar</option><option>53 - Béni Abbès</option><option>54 - Timimoun</option><option>55 - Touggourt</option><option>56 - Djanet</option><option>57 - In Salah</option><option>58 - In Guezzam</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Service souhaité <span>*</span></label>
+          <div class="input-wrap">
+            <i class="fas fa-briefcase"></i>
+            <select name="service" required>
+              <option value="" disabled selected>Choisissez un service</option>
+              <option>Évaluation préliminaire d'immigration – Canada</option>
+              <option>Recherche d'emploi au Canada</option>
+              <option>Accompagnement Visa Touristique – Canada</option>
+              <option>Lettre d'invitation professionnelle – Canada</option>
+              <option>Entrée Express / Arrima</option>
+              <option>Autre</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn" id="submit-btn">
+        <i class="fas fa-paper-plane"></i>
+        <span id="btn-text">Envoyer ma demande</span>
+      </button>
+      <p class="form-privacy"><i class="fas fa-lock"></i> Vos données sont confidentielles et ne seront jamais partagées.</p>
+      <div id="form-msg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section id="final-cta">
+  <div class="final-inner">
+    <h2 class="final-h2">Prêt à rejoindre nos 1 000+ clients&nbsp;?</h2>
+    <p class="final-p">Commencez votre évaluation gratuite aujourd'hui et recevez une réponse de notre équipe dans les 24 heures.</p>
+    <div class="final-btns">
+      <a class="btn-white" href="https://tripsunevasion.com/evaluation-immigration/"><i class="fas fa-rocket"></i> Démarrer mon évaluation gratuite</a>
+      <a class="btn btn-wa" href="https://wa.me/+213770292137?text=Bonjour%20Trip%20Sun%2C%20je%20souhaite%20d%C3%A9marrer%20mon%20projet%20d%27immigration." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp direct</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WA FLOAT ===== -->
+<div id="wa-float">
+  <div id="wa-bubble">💬 Parlez à un conseiller</div>
+  <a id="wa-btn" href="https://wa.me/+213770292137?text=Bonjour%20Trip%20Sun%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20vos%20services." target="_blank" rel="noopener" aria-label="WhatsApp Trip Sun">
+    <div id="wa-notif"></div>
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<script>
+(function(){
+  /* ── EMAILJS ── */
+  emailjs.init('ZO3OPTmqblq2l22j3');
+
+  /* ── COUNTDOWN ── */
+  var countEl = document.getElementById('countdown');
+  if(countEl){
+    var end = Date.now() + 15*60*1000;
+    setInterval(function(){
+      var r = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      if(!r) end = Date.now() + 15*60*1000;
+      var m = Math.floor(r/60), s = r%60;
+      countEl.textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    }, 1000);
+  }
+
+  /* ── CLOSE BAR ── */
+  document.getElementById('bar-close').addEventListener('click', function(){
+    document.getElementById('urgency-bar').style.display = 'none';
+    document.getElementById('hero').style.paddingTop = '0';
+  });
+
+  /* ── PARTICLES (hero) ── */
+  var pbox = document.getElementById('hero-particles');
+  if(pbox){
+    pbox.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1';
+    var st = document.createElement('style');
+    st.textContent = '@keyframes p-rise{0%{transform:translateY(100vh) scale(0);opacity:0}8%{opacity:.8}92%{opacity:.3}100%{transform:translateY(-60px) scale(1);opacity:0}}';
+    document.head.appendChild(st);
+    for(var i=0;i<20;i++){
+      var p = document.createElement('div');
+      var sz = (Math.random()*4+2).toFixed(1);
+      p.style.cssText = 'position:absolute;border-radius:50%;background:#E63946;pointer-events:none;opacity:0;'
+        +'left:'+(Math.random()*100).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;'
+        +'animation:p-rise linear '+(Math.random()*9+7).toFixed(1)+'s '+(Math.random()*10).toFixed(1)+'s infinite;';
+      pbox.appendChild(p);
+    }
+  }
+
+  /* ── ACCORDION ── */
+  window.toggleAcc = function(btn){
+    var body = btn.nextElementSibling;
+    var isOpen = body.classList.contains('open');
+    document.querySelectorAll('#accordion .acc-body.open').forEach(function(b){ b.classList.remove('open'); });
+    document.querySelectorAll('#accordion .acc-btn.open').forEach(function(b){ b.classList.remove('open'); });
+    if(!isOpen){ body.classList.add('open'); btn.classList.add('open'); }
+  };
+  var firstAcc = document.querySelector('#accordion .acc-btn');
+  if(firstAcc) toggleAcc(firstAcc);
+
+  /* ── CAROUSEL ── */
+  var track = document.getElementById('carousel-track');
+  var dotsWrap = document.getElementById('carousel-dots');
+  var cards = track ? track.querySelectorAll('.t-card') : [];
+  var total = cards.length, current = 0;
+
+  function perView(){ return window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3; }
+  function maxIdx(){ return Math.max(0, total - perView()); }
+
+  function buildDots(){
+    dotsWrap.innerHTML = '';
+    for(var i=0; i<=maxIdx(); i++){
+      var d = document.createElement('div');
+      d.className = 'dot' + (i===0?' active':'');
+      d.setAttribute('data-i', i);
+      d.addEventListener('click', function(){ goTo(+this.getAttribute('data-i')); });
+      dotsWrap.appendChild(d);
+    }
+  }
+
+  function goTo(idx){
+    current = Math.max(0, Math.min(idx, maxIdx()));
+    var w = cards[0] ? cards[0].getBoundingClientRect().width + 22 : 0;
+    track.style.transform = 'translateX(-'+(current*w)+'px)';
+    dotsWrap.querySelectorAll('.dot').forEach(function(d,i){ d.classList.toggle('active', i===current); });
+  }
+
+  if(track){
+    document.getElementById('prev-btn').addEventListener('click', function(){ goTo(current-1); });
+    document.getElementById('next-btn').addEventListener('click', function(){ goTo(current+1); });
+    buildDots();
+    setInterval(function(){ goTo(current >= maxIdx() ? 0 : current+1); }, 5000);
+    window.addEventListener('resize', function(){ current=0; track.style.transform='translateX(0)'; buildDots(); });
+  }
+
+  /* ── COUNTER ANIMATION ── */
+  function animateCounters(scope){
+    scope.querySelectorAll('[data-target]').forEach(function(el){
+      var target = parseInt(el.getAttribute('data-target'));
+      var suffix = el.textContent.replace(/[0-9]/g,'');
+      var dur = 1800, start = null;
+      function step(ts){
+        if(!start) start = ts;
+        var p = Math.min((ts-start)/dur, 1);
+        var v = Math.floor((1-Math.pow(1-p,3))*target);
+        el.textContent = v + suffix;
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  var triggered = {};
+  function observe(sectionId){
+    var el = document.getElementById(sectionId);
+    if(!el) return;
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting && !triggered[sectionId]){
+          triggered[sectionId] = true;
+          animateCounters(el);
+        }
+      });
+    },{threshold:.3}).observe(el);
+  }
+  observe('stats');
+  observe('cta');
+
+  /* ── FORM ── */
+  var form = document.getElementById('contact-form');
+  var btnEl = document.getElementById('submit-btn');
+  var btnTxt = document.getElementById('btn-text');
+  var msgEl = document.getElementById('form-msg');
+
+  if(form) form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var prenom = form.prenom.value.trim();
+    var wa = form.whatsapp.value.trim();
+    var email = form.email.value.trim();
+    var wilaya = form.wilaya.value;
+    var service = form.service.value;
+
+    if(!prenom||!wa||!email||!wilaya||!service){ showMsg('error','⚠️ Veuillez remplir tous les champs obligatoires.'); return; }
+    if(!/^\+?[0-9\s]{8,}$/.test(wa)){ showMsg('error','⚠️ Numéro WhatsApp invalide.'); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showMsg('error','⚠️ Adresse email invalide.'); return; }
+
+    btnEl.disabled = true;
+    btnTxt.textContent = 'Envoi en cours...';
+
+    emailjs.send('service_acfg09n','template_k0fx3lj',{
+      prenom:prenom, whatsapp:wa, email:email, wilaya:wilaya, service:service,
+      to_email:'ahlamkostgroupe@gmail.com'
+    }).then(function(){
+      if(typeof fbq==='function') fbq('track','Lead');
+      window.location.href = '/merci';
+    }).catch(function(err){
+      console.error(err);
+      showMsg('error','❌ Erreur lors de l\'envoi. Contactez-nous sur WhatsApp.');
+      btnEl.disabled = false;
+      btnTxt.textContent = 'Envoyer ma demande';
+    });
+  });
+
+  function showMsg(type, text){
+    msgEl.className = type;
+    msgEl.textContent = text;
+    msgEl.style.display = 'block';
+    msgEl.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+})();
+</script>
+</body>
+</html>

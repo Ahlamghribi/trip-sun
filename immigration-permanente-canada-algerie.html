@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Immigration Permanente Canada | Trip Sun Évasion</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C8102E;
+  --red2: #FF2D50;
+  --black: #060606;
+  --white: #FFFFFF;
+  --mid: #666;
+  --gold: #D4AF37;
+  --surface: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.07);
+  --red-glow: rgba(200,16,46,0.3);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.c{width:8px;height:8px;background:var(--red);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:difference;}
+.ct{width:44px;height:44px;border:1px solid rgba(200,16,46,0.35);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:transform .16s ease,width .3s,height .3s;}
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#C8102E,#FF6B6B,#C8102E);z-index:200;width:0;transition:width .1s;}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(6,6,6,0.88);backdrop-filter:blur(24px);border-bottom:1px solid rgba(200,16,46,0.1);animation:hIn .7s ease both;}
+@keyframes hIn{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+.logo{font-size:20px;font-weight:900;letter-spacing:-.5px;}
+.logo span{color:var(--red);}
+.hcta{background:transparent;border:1.5px solid var(--red);color:var(--red);padding:10px 26px;border-radius:50px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;text-decoration:none;cursor:none;transition:all .3s;}
+.hcta:hover{background:var(--red);color:var(--white);box-shadow:0 10px 30px var(--red-glow);}
+
+/* HERO - Split with reveal */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:120px 60px 80px;position:relative;overflow:hidden;gap:60px;}
+
+/* BG */
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 30%,rgba(200,16,46,0.1),transparent);}
+.noise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");opacity:.4;}
+
+.hero-left{position:relative;z-index:2;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(200,16,46,0.1);border:1px solid rgba(200,16,46,0.2);border-radius:50px;padding:7px 18px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:32px;animation:fU .7s ease .3s both;}
+.dot{width:8px;height:8px;background:var(--red2);border-radius:50%;animation:blink 1.4s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes fU{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+
+.hero h1{font-size:clamp(44px,5.5vw,86px);font-weight:900;line-height:.95;letter-spacing:-4px;margin-bottom:24px;}
+.hero h1 .l1{display:block;animation:fU .7s ease .5s both;}
+.hero h1 .l2{display:block;color:var(--red);animation:fU .7s ease .65s both;}
+.hero h1 .l3{display:block;color:rgba(255,255,255,.2);font-weight:200;animation:fU .7s ease .8s both;}
+
+.hero-p{font-size:16px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.8;max-width:440px;margin-bottom:44px;animation:fU .7s ease 1s both;}
+
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fU .7s ease 1.15s both;}
+.btn-r{background:var(--red);color:var(--white);padding:18px 40px;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;border:none;cursor:none;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all .3s;position:relative;overflow:hidden;}
+.btn-r::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);transform:translateX(-100%);transition:transform .4s;}
+.btn-r:hover::before{transform:translateX(100%);}
+.btn-r:hover{transform:translateY(-4px);box-shadow:0 20px 50px var(--red-glow);}
+.btn-o{background:transparent;border:1.5px solid rgba(255,255,255,.15);color:rgba(255,255,255,.8);padding:18px 40px;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:500;cursor:none;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all .3s;}
+.btn-o:hover{border-color:var(--red);color:var(--red2);transform:translateY(-4px);}
+
+/* Right side - Score calculator visual */
+.hero-right{position:relative;z-index:2;animation:fU .9s ease .5s both;}
+.score-card{background:rgba(255,255,255,.04);border:1px solid rgba(200,16,46,.2);border-radius:28px;padding:44px;position:relative;overflow:hidden;}
+.score-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(200,16,46,.08);filter:blur(40px);}
+.score-title{font-size:13px;font-weight:600;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;}
+.score-big{font-size:80px;font-weight:900;letter-spacing:-5px;line-height:1;color:var(--white);display:flex;align-items:flex-end;gap:8px;margin-bottom:8px;}
+.score-big span{font-size:24px;font-weight:400;color:var(--mid);margin-bottom:14px;}
+.score-bar-wrap{background:rgba(255,255,255,.06);border-radius:8px;height:10px;margin-bottom:32px;overflow:hidden;}
+.score-bar{height:100%;background:linear-gradient(90deg,var(--red),#FF6B6B);border-radius:8px;width:0%;transition:width 1.5s cubic-bezier(0.16,1,0.3,1);animation:scoreGrow 2s ease 1.5s both;}
+@keyframes scoreGrow{from{width:0%}to{width:74%}}
+.score-items{display:flex;flex-direction:column;gap:16px;}
+.si{display:flex;justify-content:space-between;align-items:center;}
+.si-label{font-size:14px;color:rgba(255,255,255,.6);}
+.si-val{font-size:14px;font-weight:700;}
+.si-bar{width:100px;height:4px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;margin-left:16px;}
+.si-fill{height:100%;background:var(--red);border-radius:4px;animation:barFill 1.5s ease both;}
+@keyframes barFill{from{width:0%}}
+.score-note{margin-top:28px;padding-top:28px;border-top:1px solid var(--border);font-size:13px;color:var(--mid);line-height:1.6;}
+.score-note strong{color:var(--red2);}
+.programs-mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.prog-tag{background:rgba(200,16,46,.12);border:1px solid rgba(200,16,46,.2);border-radius:50px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--red2);}
+
+/* STATS */
+.stats{padding:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.04);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stat{padding:40px;text-align:center;background:var(--black);}
+.stat-n{font-size:52px;font-weight:900;letter-spacing:-3px;line-height:1;}
+.stat-n em{color:var(--red);font-style:normal;}
+.stat-l{font-size:12px;font-weight:500;color:var(--mid);margin-top:8px;text-transform:uppercase;letter-spacing:1.5px;}
+
+/* PROGRAMS */
+.programs{padding:120px 60px;}
+.prog-header{margin-bottom:70px;}
+.plabel{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+.ptitle{font-size:clamp(32px,4vw,58px);font-weight:800;letter-spacing:-3px;line-height:1.05;}
+.ptitle em{color:var(--red);font-style:normal;}
+
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.prog-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:36px;transition:all .4s;opacity:0;transform:translateY(30px);}
+.prog-card.visible{opacity:1;transform:none;}
+.prog-card:hover{border-color:rgba(200,16,46,.3);background:rgba(200,16,46,.06);transform:translateY(-8px);}
+.prog-icon{font-size:40px;margin-bottom:24px;}
+.prog-name{font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.5px;}
+.prog-desc{font-size:14px;color:var(--mid);line-height:1.7;margin-bottom:24px;}
+.prog-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.ptag{background:rgba(255,255,255,.05);border-radius:50px;padding:5px 14px;font-size:12px;color:rgba(255,255,255,.5);}
+.prog-arrow{display:inline-flex;align-items:center;gap:8px;color:var(--red2);font-size:13px;font-weight:700;margin-top:20px;cursor:none;transition:gap .3s;}
+.prog-card:hover .prog-arrow{gap:14px;}
+
+/* TIMELINE */
+.timeline{padding:0 60px 120px;}
+.tl-header{margin-bottom:70px;}
+.tl-list{position:relative;padding-left:60px;}
+.tl-list::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--red),rgba(200,16,46,.1));}
+.tl-item{position:relative;padding-bottom:60px;opacity:0;transform:translateX(20px);transition:all .6s ease;}
+.tl-item.visible{opacity:1;transform:none;}
+.tl-dot{position:absolute;left:-48px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(200,16,46,.2),0 0 0 8px rgba(200,16,46,.08);}
+.tl-month{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.tl-title{font-size:22px;font-weight:800;margin-bottom:10px;}
+.tl-desc{font-size:15px;color:var(--mid);line-height:1.7;max-width:560px;}
+.tl-tag{display:inline-block;background:rgba(200,16,46,.1);border:1px solid rgba(200,16,46,.2);border-radius:50px;padding:5px 16px;font-size:12px;font-weight:600;color:var(--red2);margin-top:12px;}
+
+/* TESTIMONIALS */
+.testi{padding:120px 60px;background:rgba(255,255,255,.02);border-top:1px solid var(--border);}
+.testi-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.tc{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:32px;transition:all .4s;opacity:0;transform:translateY(24px);}
+.tc.visible{opacity:1;transform:none;}
+.tc:hover{border-color:rgba(200,16,46,.25);transform:translateY(-6px);}
+.tc-stars{color:var(--gold);font-size:15px;letter-spacing:2px;margin-bottom:18px;}
+.tc-txt{font-size:14px;color:rgba(255,255,255,.75);line-height:1.7;font-style:italic;margin-bottom:24px;}
+.tc-auth{display:flex;gap:12px;align-items:center;}
+.tc-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--red),#7B0018);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;}
+.tc-name{font-weight:700;font-size:14px;}
+.tc-info{font-size:12px;color:var(--mid);}
+
+/* FAQ */
+.faq-s{padding:120px 60px;}
+.faq-inner{max-width:760px;margin:0 auto;}
+.faq-head{text-align:center;margin-bottom:60px;}
+.fi{border-bottom:1px solid var(--border);}
+.fq{padding:24px 0;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600;cursor:none;transition:color .3s;}
+.fq:hover{color:var(--red2);}
+.fi-ico{width:30px;height:30px;border-radius:50%;border:1px solid rgba(200,16,46,.3);display:flex;align-items:center;justify-content:center;color:var(--red);font-size:18px;transition:transform .3s;flex-shrink:0;}
+.fi.open .fi-ico{transform:rotate(45deg);}
+.fa{font-size:14px;color:var(--mid);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.fi.open .fa{max-height:200px;padding-bottom:24px;}
+
+/* CTA FORM */
+.cta-s{padding:120px 60px;position:relative;overflow:hidden;}
+.cta-bg2{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(200,16,46,.08),transparent);}
+.cta-center{max-width:600px;margin:0 auto;text-align:center;position:relative;z-index:1;}
+.cta-center h2{font-size:clamp(36px,5vw,70px);font-weight:900;letter-spacing:-4px;line-height:1;margin-bottom:20px;}
+.cta-center h2 em{color:var(--red);font-style:normal;}
+.cta-center p{font-size:17px;color:var(--mid);margin-bottom:48px;}
+.form-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:44px;text-align:left;}
+.fg{margin-bottom:18px;}
+.fg label{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,.4);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase;}
+.fg input,.fg select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 18px;color:var(--white);font-family:'Poppins',sans-serif;font-size:14px;outline:none;cursor:none;transition:border-color .3s;}
+.fg input:focus,.fg select:focus{border-color:var(--red);}
+.fg select option{background:#1a1a1a;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fsub{width:100%;background:var(--red);color:var(--white);border:none;padding:17px;border-radius:14px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:none;margin-top:8px;transition:all .3s;}
+.fsub:hover{background:var(--red2);transform:translateY(-3px);box-shadow:0 15px 40px var(--red-glow);}
+.fnote{font-size:12px;color:rgba(255,255,255,.2);text-align:center;margin-top:14px;}
+
+/* FOOTER */
+footer{padding:36px 60px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.fl{font-size:18px;font-weight:900;}
+.fl span{color:var(--red);}
+.flnks{display:flex;gap:24px;}
+.flnks a{font-size:13px;color:var(--mid);text-decoration:none;transition:color .3s;}
+.flnks a:hover{color:var(--red2);}
+.fcopy{font-size:12px;color:rgba(255,255,255,.15);}
+
+/* WA */
+.wa{position:fixed;bottom:36px;right:36px;z-index:90;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;cursor:none;box-shadow:0 8px 30px rgba(37,211,102,.4);animation:wb 2s ease infinite;}
+@keyframes wb{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+[data-r]{opacity:0;transform:translateY(40px);transition:all .7s cubic-bezier(0.16,1,0.3,1);}
+[data-r].visible{opacity:1;transform:none;}
+
+@media(max-width:1000px){
+  header{padding:16px 20px;}
+  .hero{grid-template-columns:1fr;padding:100px 20px 60px;}
+  .hero-right{display:none;}
+  .stats{padding:0;grid-template-columns:1fr 1fr;}
+  .stat{padding:30px 20px;}
+  .programs{padding:80px 20px;}
+  .prog-grid{grid-template-columns:1fr;}
+  .timeline{padding:0 20px 80px;}
+  .testi{padding:80px 20px;}
+  .testi-grid{grid-template-columns:1fr;}
+  .testi-header{flex-direction:column;align-items:flex-start;gap:20px;}
+  .faq-s{padding:80px 20px;}
+  .cta-s{padding:80px 20px;}
+  footer{padding:24px 20px;flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<div class="c" id="c"></div>
+<div class="ct" id="ct"></div>
+<div id="prog"></div>
+
+<header>
+  <div class="logo">TRIP SUN <span>ÉVASION</span></div>
+  <a href="#form" class="hcta">Démarrer mon Immigration →</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="noise"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="dot"></span> Résidence Permanente Canada</div>
+    <h1>
+      <span class="l1">Construisez</span>
+      <span class="l2">Votre Avenir</span>
+      <span class="l3">Au Canada.</span>
+    </h1>
+    <p class="hero-p">Express Entry, PNP, regroupement familial — nos experts vous guident vers la résidence permanente canadienne avec un accompagnement complet de A à Z.</p>
+    <div class="hero-btns">
+      <a href="#form" class="btn-r">🍁 Évaluation Gratuite</a>
+      <a href="tel:+213770292137" class="btn-o">📞 Parler à un Expert</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="score-card">
+      <div class="score-title">Votre Score CRS — Express Entry</div>
+      <div class="score-big">487 <span>/ 1200</span></div>
+      <div class="score-bar-wrap"><div class="score-bar"></div></div>
+      <div class="score-items">
+        <div class="si">
+          <span class="si-label">Niveau d'études</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="si-bar"><div class="si-fill" style="width:82%;animation-delay:.2s"></div></div>
+            <span class="si-val">140 pts</span>
+          </div>
+        </div>
+        <div class="si">
+          <span class="si-label">Expérience pro</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="si-bar"><div class="si-fill" style="width:65%;animation-delay:.4s"></div></div>
+            <span class="si-val">80 pts</span>
+          </div>
+        </div>
+        <div class="si">
+          <span class="si-label">Compétences linguistiques</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="si-bar"><div class="si-fill" style="width:74%;animation-delay:.6s"></div></div>
+            <span class="si-val">124 pts</span>
+          </div>
+        </div>
+        <div class="si">
+          <span class="si-label">Adaptabilité</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="si-bar"><div class="si-fill" style="width:48%;animation-delay:.8s"></div></div>
+            <span class="si-val">60 pts</span>
+          </div>
+        </div>
+      </div>
+      <div class="score-note">
+        <strong>Programme recommandé :</strong> Express Entry — Travailleurs qualifiés fédéraux. Avec notre accompagnement, nous pouvons optimiser votre score jusqu'à +80 points.
+        <div class="programs-mini">
+          <span class="prog-tag">Express Entry</span>
+          <span class="prog-tag">PNP Ontario</span>
+          <span class="prog-tag">Québec Skilled</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat" data-r>
+    <div class="stat-n"><span class="counter" data-t="1000">0</span><em>+</em></div>
+    <div class="stat-l">Dossiers Traités</div>
+  </div>
+  <div class="stat" data-r>
+    <div class="stat-n"><span class="counter" data-t="95">0</span><em>%</em></div>
+    <div class="stat-l">Taux de Réussite</div>
+  </div>
+  <div class="stat" data-r>
+    <div class="stat-n"><span class="counter" data-t="7">0</span></div>
+    <div class="stat-l">Années d'Expérience</div>
+  </div>
+  <div class="stat" data-r>
+    <div class="stat-n"><span class="counter" data-t="12">0</span><em>+</em></div>
+    <div class="stat-l">Provinces Couvertes</div>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="prog-header" data-r>
+    <div class="plabel">Programmes Disponibles</div>
+    <h2 class="ptitle">Trouvez le programme<br><em>fait pour vous</em></h2>
+  </div>
+  <div class="prog-grid">
+    <div class="prog-card">
+      <div class="prog-icon">⚡</div>
+      <div class="prog-name">Express Entry</div>
+      <div class="prog-desc">Le système de sélection fédéral le plus rapide pour les travailleurs qualifiés. Délai moyen : 6 mois.</div>
+      <div class="prog-tags">
+        <span class="ptag">Travailleurs qualifiés</span>
+        <span class="ptag">Métiers spécialisés</span>
+        <span class="ptag">Expérience Canada</span>
+      </div>
+      <div class="prog-arrow">Découvrir →</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">🏛️</div>
+      <div class="prog-name">PNP — Programmes Provinciaux</div>
+      <div class="prog-desc">Chaque province a ses propres programmes adaptés à ses besoins économiques. Une voie puissante.</div>
+      <div class="prog-tags">
+        <span class="ptag">Ontario</span>
+        <span class="ptag">Colombie-Britannique</span>
+        <span class="ptag">Alberta</span>
+        <span class="ptag">Manitoba</span>
+      </div>
+      <div class="prog-arrow">Découvrir →</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">👨‍👩‍👧</div>
+      <div class="prog-name">Regroupement Familial</div>
+      <div class="prog-desc">Rejoignez un conjoint, parent ou enfant qui réside déjà au Canada. Programme humanitaire prioritaire.</div>
+      <div class="prog-tags">
+        <span class="ptag">Époux / Conjoint</span>
+        <span class="ptag">Enfants</span>
+        <span class="ptag">Parents & Grands-parents</span>
+      </div>
+      <div class="prog-arrow">Découvrir →</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">🎓</div>
+      <div class="prog-name">Voie par les Études</div>
+      <div class="prog-desc">Étudiez au Canada, obtenez un permis de travail post-diplôme, puis immigrez en permanence.</div>
+      <div class="prog-tags">
+        <span class="ptag">PGWP</span>
+        <span class="ptag">Expérience Canada</span>
+        <span class="ptag">Voie étudiante</span>
+      </div>
+      <div class="prog-arrow">Découvrir →</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">💼</div>
+      <div class="prog-name">Travailleurs d'Expérience</div>
+      <div class="prog-desc">Vous avez de l'expérience dans un secteur en demande au Canada ? Ce programme est pour vous.</div>
+      <div class="prog-tags">
+        <span class="ptag">LMIA</span>
+        <span class="ptag">Permis de travail</span>
+        <span class="ptag">PR par travail</span>
+      </div>
+      <div class="prog-arrow">Découvrir →</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">🏥</div>
+      <div class="prog-name">Secteurs Prioritaires</div>
+      <div class="prog-desc">Santé, tech, agriculture, construction — des voies accélérées pour les professionnels en pénurie.</div>
+      <div class="prog-tags">
+        <span class="ptag">Santé</span>
+        <span class="ptag">Technologie</span>
+        <span class="ptag">Construction</span>
+      </div>
+      <div class="prog-arrow">Découvrir →</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline">
+  <div class="tl-header" data-r>
+    <div class="plabel">Processus</div>
+    <h2 class="ptitle">Votre parcours vers<br>la <em>résidence permanente</em></h2>
+  </div>
+  <div class="tl-list">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-month">Mois 1</div>
+      <h3 class="tl-title">Évaluation & Stratégie</h3>
+      <p class="tl-desc">Analyse complète de votre profil, calcul de votre score CRS, identification du meilleur programme et élaboration d'un plan d'action personnalisé.</p>
+      <span class="tl-tag">Gratuit & Sans Engagement</span>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-month">Mois 1–2</div>
+      <h3 class="tl-title">Préparation des Documents</h3>
+      <p class="tl-desc">Collecte, vérification et organisation de tous les documents requis. Traductions certifiées, rédaction des lettres, et optimisation de votre dossier pour maximiser le score.</p>
+      <span class="tl-tag">Accompagnement Complet</span>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-month">Mois 2–3</div>
+      <h3 class="tl-title">Soumission du Profil Express Entry</h3>
+      <p class="tl-desc">Création et optimisation de votre profil dans le bassin Express Entry ou soumission au programme provincial ciblé. Mise à jour régulière pour rester compétitif.</p>
+      <span class="tl-tag">Expertise Technique</span>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-month">Mois 3–12</div>
+      <h3 class="tl-title">Invitation à Demander (ITA)</h3>
+      <p class="tl-desc">Réception de l'invitation à présenter une demande de résidence permanente. Notre équipe gère l'intégralité de la demande finale dans les délais stricts imposés.</p>
+      <span class="tl-tag">Suivi en Temps Réel</span>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-month">Mois 12–18</div>
+      <h3 class="tl-title">Approbation & Arrivée au Canada 🎉</h3>
+      <p class="tl-desc">Réception de la confirmation de résidence permanente (COPR) et préparation de votre installation au Canada. Félicitations — vous êtes résident permanent canadien !</p>
+      <span class="tl-tag">Objectif Atteint !</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="testi-header" data-r>
+    <div>
+      <div class="plabel">Témoignages</div>
+      <h2 class="ptitle">Ils sont maintenant<br><em>résidents permanents</em></h2>
+    </div>
+    <a href="#form" class="btn-r" style="white-space:nowrap">Je veux y être aussi →</a>
+  </div>
+  <div class="testi-grid">
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-txt">"Après 2 refus seul, j'ai fait confiance à Trip Sun. En 14 mois, j'avais ma résidence permanente canadienne. Leur expertise en Express Entry est inégalée."</p>
+      <div class="tc-auth"><div class="tc-av">M</div><div><div class="tc-name">Mohamed T.</div><div class="tc-info">Ingénieur IT · Maintenant à Toronto 🇨🇦</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-txt">"Mon score CRS était insuffisant, mais Trip Sun m'a orientée vers un PNP provincial qui correspondait parfaitement à mon profil. Résidence obtenue en 11 mois."</p>
+      <div class="tc-auth"><div class="tc-av">L</div><div><div class="tc-name">Lamia B.</div><div class="tc-info">Médecin · Maintenant à Montréal 🇨🇦</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-txt">"Toute ma famille a immigré grâce à Trip Sun. Le processus de regroupement familial était complexe, mais ils ont tout géré avec une efficacité remarquable."</p>
+      <div class="tc-auth"><div class="tc-av">A</div><div><div class="tc-name">Abdelkader R.</div><div class="tc-info">Famille de 5 · Maintenant à Vancouver 🇨🇦</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-s">
+  <div class="faq-inner">
+    <div class="faq-head" data-r>
+      <div class="plabel">FAQ</div>
+      <h2 class="ptitle">Questions sur<br>l'<em>immigration permanente</em></h2>
+    </div>
+    <div class="fi">
+      <div class="fq" onclick="tf(this)">Quelle est la différence entre Express Entry et les PNP ?<span class="fi-ico">+</span></div>
+      <div class="fa">Express Entry est un système fédéral qui gère trois programmes pour les travailleurs qualifiés. Les PNP (Programmes des Nominees des Provinces) sont des programmes provinciaux qui permettent à chaque province de sélectionner des immigrants selon ses besoins. Les deux peuvent mener à la résidence permanente.</div>
+    </div>
+    <div class="fi">
+      <div class="fq" onclick="tf(this)">Quel niveau d'anglais ou de français est requis ?<span class="fi-ico">+</span></div>
+      <div class="fa">Pour Express Entry, un minimum NCLC 7 (Anglais : CLB 7 / IELTS 6+) est généralement requis. Les scores plus élevés donnent plus de points CRS. Le français est un atout majeur actuellement, car il donne un bonus significatif de points.</div>
+    </div>
+    <div class="fi">
+      <div class="fq" onclick="tf(this)">Dois-je avoir une offre d'emploi au Canada ?<span class="fi-ico">+</span></div>
+      <div class="fa">Non, une offre d'emploi n'est pas obligatoire pour Express Entry. Cependant, elle ajoute 50 à 200 points supplémentaires à votre score CRS, ce qui est très avantageux. Notre équipe peut vous aider à cibler les provinces et secteurs avec le plus de demande pour votre profil.</div>
+    </div>
+    <div class="fi">
+      <div class="fq" onclick="tf(this)">Combien d'années d'expérience professionnelle faut-il ?<span class="fi-ico">+</span></div>
+      <div class="fa">Pour la plupart des programmes fédéraux, un minimum de 1 an d'expérience dans un métier qualifié (NOC niveau 0, A ou B) est requis dans les 10 dernières années. Plus vous avez d'expérience, plus votre score est élevé.</div>
+    </div>
+    <div class="fi">
+      <div class="fq" onclick="tf(this)">Puis-je immigrer avec ma famille ?<span class="fi-ico">+</span></div>
+      <div class="fa">Absolument. Votre conjoint et vos enfants à charge peuvent vous accompagner dans le cadre de votre demande de résidence permanente. Les qualifications de votre conjoint peuvent même augmenter votre score CRS.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FORM -->
+<section class="cta-s" id="form">
+  <div class="cta-bg2"></div>
+  <div class="cta-center" data-r>
+    <div class="plabel">Votre Nouveau Départ</div>
+    <h2>Commencez votre<br><em>immigration</em><br>aujourd'hui</h2>
+    <p>Évaluation gratuite · Réponse sous 48h · Expert dédié</p>
+    <div class="form-box">
+      <div class="fr">
+        <div class="fg"><label>Prénom</label><input type="text" placeholder="Prénom"></div>
+        <div class="fg"><label>Nom</label><input type="text" placeholder="Nom"></div>
+      </div>
+      <div class="fg"><label>Téléphone / WhatsApp</label><input type="tel" placeholder="+213 ..."></div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="email@exemple.com"></div>
+      <div class="fg">
+        <label>Niveau d'études</label>
+        <select><option>Sélectionner...</option><option>BAC</option><option>Licence (BAC+3)</option><option>Master (BAC+5)</option><option>Doctorat</option><option>Formation Pro</option></select>
+      </div>
+      <div class="fg">
+        <label>Expérience professionnelle</label>
+        <select><option>Sélectionner...</option><option>Moins de 1 an</option><option>1 à 3 ans</option><option>3 à 5 ans</option><option>Plus de 5 ans</option></select>
+      </div>
+      <div class="fg">
+        <label>Programme d'intérêt</label>
+        <select><option>Sélectionner...</option><option>Express Entry</option><option>PNP Provincial</option><option>Regroupement Familial</option><option>Voie Études</option><option>Je ne sais pas — conseille-moi</option></select>
+      </div>
+      <button class="fsub" onclick="sub()">🍁 Obtenir mon Évaluation Gratuite</button>
+      <p class="fnote">Sans engagement · Données confidentielles · Expert dédié en 48h</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">TRIP SUN <span>ÉVASION</span></div>
+  <div class="flnks">
+    <a href="tel:+213770292137">+213 770 29 21 37</a>
+    <a href="mailto:info@tripsunevasion.com">info@tripsunevasion.com</a>
+    <a href="#">Politique de confidentialité</a>
+  </div>
+  <div class="fcopy">© 2025 Trip Sun Évasion</div>
+</footer>
+
+<a href="https://wa.me/213770292137" class="wa" target="_blank">💬</a>
+
+<script>
+// CURSOR
+const c=document.getElementById('c'),ct=document.getElementById('ct');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.transform=`translate(${mx-4}px,${my-4}px)`;});
+(function tick(){tx+=(mx-tx)*.12;ty+=(my-ty)*.12;ct.style.transform=`translate(${tx-22}px,${ty-22}px)`;requestAnimationFrame(tick);})();
+
+// PROGRESS
+window.addEventListener('scroll',()=>{document.getElementById('prog').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';});
+
+// REVEAL
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('[data-r],.prog-card,.tl-item,.tc').forEach(el=>obs.observe(el));
+document.querySelectorAll('.prog-card').forEach((el,i)=>el.style.transitionDelay=(i*.1)+'s');
+document.querySelectorAll('.tc').forEach((el,i)=>el.style.transitionDelay=(i*.12)+'s');
+document.querySelectorAll('.tl-item').forEach((el,i)=>el.style.transitionDelay=(i*.15)+'s');
+
+// COUNTER
+function counter(el){
+  const t=parseInt(el.dataset.t),d=1800,s=performance.now();
+  (function step(n){const p=Math.min((n-s)/d,1),e=1-Math.pow(1-p,4);el.textContent=Math.floor(e*t);if(p<1)requestAnimationFrame(step);else el.textContent=t;})(s);
+}
+const cobs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.counter').forEach(counter);cobs.unobserve(e.target);}}),{threshold:.5});
+document.querySelectorAll('.stats').forEach(el=>cobs.observe(el));
+
+// FAQ
+function tf(el){const i=el.closest('.fi'),o=i.classList.contains('open');document.querySelectorAll('.fi.open').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open');}
+
+// SUBMIT
+function sub(){alert('✅ Merci ! Un expert en immigration vous contactera dans les 48 heures pour discuter de votre projet.');}
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+</script>
+</body>
+</html>

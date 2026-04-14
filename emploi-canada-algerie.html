@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emploi Canada | Trip Sun Évasion</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C8102E;
+  --red2: #FF2D50;
+  --black: #070707;
+  --white: #FFFFFF;
+  --mid: #666;
+  --gold: #D4AF37;
+  --glow: rgba(200,16,46,0.28);
+  --s: rgba(255,255,255,0.04);
+  --b: rgba(255,255,255,0.07);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.c{width:10px;height:10px;background:var(--red);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .08s;}
+.ct{width:38px;height:38px;border:1.5px solid rgba(200,16,46,0.35);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:transform .16s ease;}
+
+/* PROGRESS */
+#pb{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#C8102E 0%,#FF6B6B 50%,#C8102E 100%);background-size:200%;z-index:200;width:0;animation:shimmer 2s linear infinite;}
+@keyframes shimmer{0%{background-position:200%}100%{background-position:0%}}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(7,7,7,0.9);backdrop-filter:blur(24px);border-bottom:1px solid rgba(200,16,46,.1);animation:hIn .7s ease both;}
+@keyframes hIn{from{transform:translateY(-100%);opacity:0;}to{transform:none;opacity:1;}}
+.logo{font-size:20px;font-weight:900;letter-spacing:-.5px;}
+.logo span{color:var(--red);}
+.hcta{background:var(--red);color:var(--white);padding:11px 28px;border-radius:50px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;text-decoration:none;cursor:none;transition:all .3s;}
+.hcta:hover{background:var(--red2);transform:scale(1.05);box-shadow:0 10px 30px var(--glow);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 60px 80px;position:relative;overflow:hidden;}
+
+/* Animated background */
+.hero-meshbg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 50% 60% at 75% 40%, rgba(200,16,46,.13) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 20% 70%, rgba(200,16,46,.06) 0%, transparent 60%),
+    var(--black);
+}
+/* Animated dots grid */
+.dots-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(200,16,46,.12) 1px, transparent 1px);background-size:32px 32px;animation:dotsMove 15s linear infinite;}
+@keyframes dotsMove{from{background-position:0 0;}to{background-position:32px 32px;}}
+
+.hero-content{position:relative;z-index:2;max-width:680px;}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:36px;animation:fU .7s ease .3s both;}
+.eyebrow-inner{background:rgba(200,16,46,.1);border:1px solid rgba(200,16,46,.2);border-radius:50px;padding:8px 22px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.65);}
+.live-badge{background:var(--red);color:var(--white);border-radius:50px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:2px;animation:livePulse 2s ease infinite;}
+@keyframes livePulse{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.4);}70%{box-shadow:0 0 0 8px rgba(200,16,46,0);}}
+@keyframes fU{from{transform:translateY(30px);opacity:0;}to{transform:none;opacity:1;}}
+
+.hero h1{font-size:clamp(46px,6vw,94px);font-weight:900;line-height:.93;letter-spacing:-4px;}
+.hero h1 .w1{display:block;animation:fU .7s ease .5s both;}
+.hero h1 .w2{display:block;color:var(--red);animation:fU .7s ease .65s both;}
+.hero h1 .w3{display:block;color:rgba(255,255,255,.18);font-weight:200;font-size:.7em;letter-spacing:-2px;animation:fU .7s ease .8s both;}
+
+.hero-sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.8;max-width:480px;margin:30px 0 48px;animation:fU .7s ease 1s both;}
+
+.btns{display:flex;gap:14px;flex-wrap:wrap;animation:fU .7s ease 1.15s both;}
+.btn-r{background:var(--red);color:var(--white);padding:18px 44px;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;border:none;cursor:none;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all .3s;position:relative;overflow:hidden;}
+.btn-r::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transition:left .5s ease;}
+.btn-r:hover::after{left:100%;}
+.btn-r:hover{transform:translateY(-4px);box-shadow:0 20px 50px var(--glow);}
+.btn-w{background:transparent;border:1.5px solid rgba(255,255,255,.14);color:rgba(255,255,255,.8);padding:18px 44px;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:500;cursor:none;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all .3s;}
+.btn-w:hover{border-color:var(--red);color:var(--red2);transform:translateY(-4px);}
+
+/* RIGHT VISUAL - Job board */
+.hero-right{position:absolute;right:60px;top:50%;transform:translateY(-50%);width:400px;animation:fU .9s ease .5s both;}
+.job-feed{display:flex;flex-direction:column;gap:12px;}
+.job-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px 24px;display:flex;gap:16px;align-items:center;transition:all .4s;animation:slideIn .6s ease both;}
+.job-card:hover{border-color:rgba(200,16,46,.3);background:rgba(200,16,46,.05);transform:translateX(-6px);}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0;}to{transform:none;opacity:1;}}
+.job-card:nth-child(1){animation-delay:.6s;}
+.job-card:nth-child(2){animation-delay:.8s;}
+.job-card:nth-child(3){animation-delay:1s;}
+.job-card:nth-child(4){animation-delay:1.2s;}
+.job-card:nth-child(5){animation-delay:1.4s;}
+.j-icon{width:44px;height:44px;border-radius:12px;background:rgba(200,16,46,.12);border:1px solid rgba(200,16,46,.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.j-info{flex:1;}
+.j-title{font-size:14px;font-weight:700;margin-bottom:3px;}
+.j-company{font-size:12px;color:var(--mid);}
+.j-right{text-align:right;}
+.j-salary{font-size:13px;font-weight:700;color:var(--red2);}
+.j-type{font-size:11px;color:var(--mid);margin-top:2px;}
+.j-new{background:rgba(200,16,46,.15);color:var(--red2);font-size:10px;font-weight:700;padding:3px 8px;border-radius:50px;letter-spacing:1px;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--b);border-bottom:1px solid var(--b);}
+.stat{padding:44px 40px;text-align:center;border-right:1px solid var(--b);}
+.stat:last-child{border-right:none;}
+.stat-n{font-size:52px;font-weight:900;letter-spacing:-3px;line-height:1;}
+.stat-n em{color:var(--red);font-style:normal;}
+.stat-l{font-size:12px;font-weight:500;color:var(--mid);margin-top:8px;text-transform:uppercase;letter-spacing:1.5px;}
+
+/* SERVICES */
+.services{padding:120px 60px;}
+.shead{max-width:600px;margin-bottom:70px;}
+.slabel{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+.stitle{font-size:clamp(32px,4vw,58px);font-weight:800;letter-spacing:-3px;line-height:1.05;}
+.stitle em{color:var(--red);font-style:normal;}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--b);}
+.srv{background:var(--black);padding:44px;transition:all .4s;opacity:0;transform:translateY(20px);}
+.srv.visible{opacity:1;transform:none;}
+.srv:hover{background:rgba(200,16,46,.05);}
+.srv-ico{font-size:44px;margin-bottom:28px;display:block;}
+.srv-name{font-size:20px;font-weight:800;margin-bottom:12px;letter-spacing:-.5px;}
+.srv-desc{font-size:14px;color:var(--mid);line-height:1.7;margin-bottom:24px;}
+.srv-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.srv-list li{font-size:13px;color:rgba(255,255,255,.6);display:flex;gap:10px;align-items:flex-start;}
+.srv-list li::before{content:'→';color:var(--red);font-weight:700;flex-shrink:0;}
+
+/* SECTORS */
+.sectors{padding:0 60px 120px;}
+.sec-header{margin-bottom:60px;}
+.sector-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.sector-card{background:var(--s);border:1px solid var(--b);border-radius:20px;padding:32px 24px;text-align:center;transition:all .4s;opacity:0;transform:scale(0.95);}
+.sector-card.visible{opacity:1;transform:scale(1);}
+.sector-card:hover{border-color:rgba(200,16,46,.3);background:rgba(200,16,46,.06);transform:translateY(-8px) scale(1);}
+.sec-icon{font-size:40px;margin-bottom:16px;}
+.sec-name{font-size:16px;font-weight:700;margin-bottom:8px;}
+.sec-demand{font-size:12px;font-weight:600;padding:4px 12px;border-radius:50px;display:inline-block;margin-bottom:12px;}
+.high{background:rgba(200,16,46,.15);color:var(--red2);}
+.very-high{background:rgba(212,175,55,.15);color:var(--gold);}
+.sec-salary{font-size:13px;color:var(--mid);}
+.sec-salary strong{color:var(--white);font-size:15px;}
+
+/* CV SECTION */
+.cv-section{padding:120px 60px;background:rgba(255,255,255,.02);border-top:1px solid var(--b);}
+.cv-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.cv-content h2{font-size:clamp(32px,4vw,56px);font-weight:800;letter-spacing:-3px;line-height:1.05;margin-bottom:20px;}
+.cv-content h2 em{color:var(--red);font-style:normal;}
+.cv-content p{font-size:16px;color:var(--mid);line-height:1.7;margin-bottom:36px;}
+.cv-features{display:flex;flex-direction:column;gap:16px;}
+.cvf{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--b);opacity:0;transform:translateX(-20px);transition:all .5s ease;}
+.cvf.visible{opacity:1;transform:none;}
+.cvf-icon{width:44px;height:44px;border-radius:12px;background:rgba(200,16,46,.1);border:1px solid rgba(200,16,46,.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.cvf-text h4{font-size:16px;font-weight:700;margin-bottom:4px;}
+.cvf-text p{font-size:14px;color:var(--mid);}
+
+/* CV Preview visual */
+.cv-visual{position:relative;}
+.cv-preview{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:36px;position:relative;overflow:hidden;animation:floatCV 5s ease infinite;}
+@keyframes floatCV{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.cvp-header{display:flex;gap:20px;align-items:center;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--b);}
+.cvp-av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--red),#7B0018);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;}
+.cvp-name{font-size:18px;font-weight:800;}
+.cvp-title{font-size:13px;color:var(--mid);}
+.cvp-section{margin-bottom:20px;}
+.cvp-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+.cvp-bar{height:6px;background:rgba(255,255,255,.08);border-radius:6px;margin-bottom:8px;overflow:hidden;}
+.cvp-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:6px;animation:barAnim 2s ease both;}
+@keyframes barAnim{from{width:0%}}
+.cvp-skill{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.6);margin-top:4px;}
+.badge-canada{position:absolute;bottom:-10px;right:-10px;background:linear-gradient(135deg,var(--red),var(--red2));border-radius:50%;width:80px;height:80px;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 10px 30px var(--glow);}
+
+/* TESTIMONIALS */
+.testi{padding:120px 60px;}
+.testi-head{margin-bottom:70px;text-align:center;}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.tc{background:var(--s);border:1px solid var(--b);border-radius:20px;padding:32px;transition:all .4s;opacity:0;transform:translateY(24px);}
+.tc.visible{opacity:1;transform:none;}
+.tc:hover{border-color:rgba(200,16,46,.25);transform:translateY(-6px);}
+.tc-stars{color:var(--gold);font-size:15px;letter-spacing:2px;margin-bottom:16px;}
+.tc-txt{font-size:14px;color:rgba(255,255,255,.75);line-height:1.7;font-style:italic;margin-bottom:24px;}
+.tc-auth{display:flex;gap:12px;align-items:center;}
+.tc-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--red),#7B0018);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;}
+.tc-name{font-weight:700;font-size:14px;}
+.tc-info{font-size:12px;color:var(--mid);}
+
+/* FAQ */
+.faq-s{padding:120px 60px;}
+.faq-inner{max-width:760px;margin:0 auto;}
+.faq-head{text-align:center;margin-bottom:60px;}
+.fi{border-bottom:1px solid var(--b);}
+.fq{padding:24px 0;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600;cursor:none;transition:color .3s;}
+.fq:hover{color:var(--red2);}
+.fi-ico{width:30px;height:30px;border-radius:50%;border:1px solid rgba(200,16,46,.3);display:flex;align-items:center;justify-content:center;color:var(--red);font-size:18px;transition:transform .3s;flex-shrink:0;}
+.fi.open .fi-ico{transform:rotate(45deg);}
+.fa{font-size:14px;color:var(--mid);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.fi.open .fa{max-height:200px;padding-bottom:24px;}
+
+/* CTA FORM */
+.cta{padding:120px 60px;position:relative;overflow:hidden;}
+.cta-glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(200,16,46,.08),transparent);}
+.cta-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;position:relative;z-index:1;max-width:1100px;margin:0 auto;}
+.cta-txt h2{font-size:clamp(36px,4.5vw,64px);font-weight:900;letter-spacing:-4px;line-height:1;margin-bottom:20px;}
+.cta-txt h2 em{color:var(--red);font-style:normal;}
+.cta-txt p{font-size:16px;color:var(--mid);line-height:1.7;margin-bottom:40px;}
+.cta-info{display:flex;flex-direction:column;gap:16px;}
+.ci{display:flex;gap:14px;align-items:center;padding:16px 20px;background:var(--s);border:1px solid var(--b);border-radius:14px;text-decoration:none;color:var(--white);transition:all .3s;}
+.ci:hover{border-color:rgba(200,16,46,.3);background:rgba(200,16,46,.06);}
+.ci-ico{font-size:22px;}
+.ci-txt{font-size:15px;font-weight:600;}
+.ci-sub{font-size:12px;color:var(--mid);}
+
+.form-box{background:var(--s);border:1px solid var(--b);border-radius:24px;padding:44px;}
+.ftitle{font-size:22px;font-weight:800;margin-bottom:28px;}
+.fg{margin-bottom:18px;}
+.fg label{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.4);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase;}
+.fg input,.fg select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 18px;color:var(--white);font-family:'Poppins',sans-serif;font-size:14px;outline:none;cursor:none;transition:border-color .3s;}
+.fg input:focus,.fg select:focus{border-color:var(--red);}
+.fg select option{background:#1a1a1a;}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fsub{width:100%;background:var(--red);color:var(--white);border:none;padding:17px;border-radius:14px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:none;margin-top:8px;transition:all .3s;}
+.fsub:hover{background:var(--red2);transform:translateY(-3px);box-shadow:0 15px 40px var(--glow);}
+.fnote{font-size:11px;color:rgba(255,255,255,.2);text-align:center;margin-top:14px;}
+
+/* FOOTER */
+footer{padding:36px 60px;border-top:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.fl{font-size:18px;font-weight:900;}
+.fl span{color:var(--red);}
+.flnks{display:flex;gap:24px;}
+.flnks a{font-size:13px;color:var(--mid);text-decoration:none;transition:color .3s;}
+.flnks a:hover{color:var(--red2);}
+.fcopy{font-size:12px;color:rgba(255,255,255,.15);}
+
+/* WA */
+.wa{position:fixed;bottom:36px;right:36px;z-index:90;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;cursor:none;box-shadow:0 8px 30px rgba(37,211,102,.4);animation:wb 2s ease infinite;}
+@keyframes wb{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+[data-r]{opacity:0;transform:translateY(40px);transition:all .7s cubic-bezier(0.16,1,0.3,1);}
+[data-r].visible{opacity:1;transform:none;}
+
+@media(max-width:1000px){
+  header{padding:16px 20px;}
+  .hero{padding:100px 20px 60px;}
+  .hero-right{display:none;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .stat{border-right:none;border-bottom:1px solid var(--b);}
+  .services{padding:80px 20px;}
+  .services-grid{grid-template-columns:1fr;}
+  .sectors{padding:0 20px 80px;}
+  .sector-grid{grid-template-columns:1fr 1fr;}
+  .cv-section{padding:80px 20px;}
+  .cv-inner{grid-template-columns:1fr;}
+  .testi{padding:80px 20px;}
+  .tg{grid-template-columns:1fr;}
+  .faq-s{padding:80px 20px;}
+  .cta{padding:80px 20px;}
+  .cta-inner{grid-template-columns:1fr;gap:40px;}
+  footer{padding:24px 20px;flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<div class="c" id="c"></div>
+<div class="ct" id="ct"></div>
+<div id="pb"></div>
+
+<header>
+  <div class="logo">TRIP SUN <span>ÉVASION</span></div>
+  <a href="#form" class="hcta">Trouver mon Emploi →</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-meshbg"></div>
+  <div class="dots-grid"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow">
+      <span class="eyebrow-inner">💼 Recherche d'Emploi Canada</span>
+      <span class="live-badge">ACTIF</span>
+    </div>
+    <h1>
+      <span class="w1">Travaillez</span>
+      <span class="w2">Au Canada</span>
+      <span class="w3">Votre expertise a une valeur.</span>
+    </h1>
+    <p class="hero-sub">CV canadien, lettre de motivation, recherche d'offres, préparation aux entretiens — nous gérons toute votre recherche d'emploi au Canada depuis l'Algérie.</p>
+    <div class="btns">
+      <a href="#form" class="btn-r">💼 Lancer ma Recherche</a>
+      <a href="tel:+213770292137" class="btn-w">📞 Parler à un Conseiller</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="job-feed">
+      <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-bottom:4px;">🔴 OFFRES EN DIRECT</div>
+      <div class="job-card">
+        <div class="j-icon">💻</div>
+        <div class="j-info">
+          <div class="j-title">Développeur Full Stack</div>
+          <div class="j-company">Tech Corp · Toronto, ON</div>
+        </div>
+        <div class="j-right">
+          <div class="j-salary">95K$/an</div>
+          <div class="j-new">NOUVEAU</div>
+        </div>
+      </div>
+      <div class="job-card">
+        <div class="j-icon">🏥</div>
+        <div class="j-info">
+          <div class="j-title">Infirmier(e) Diplômé(e)</div>
+          <div class="j-company">CHU Montréal · QC</div>
+        </div>
+        <div class="j-right">
+          <div class="j-salary">78K$/an</div>
+          <div class="j-type">Temps plein</div>
+        </div>
+      </div>
+      <div class="job-card">
+        <div class="j-icon">🏗️</div>
+        <div class="j-info">
+          <div class="j-title">Ingénieur Civil</div>
+          <div class="j-company">Build Canada · Calgary</div>
+        </div>
+        <div class="j-right">
+          <div class="j-salary">88K$/an</div>
+          <div class="j-new">URGENT</div>
+        </div>
+      </div>
+      <div class="job-card">
+        <div class="j-icon">📊</div>
+        <div class="j-info">
+          <div class="j-title">Analyste Financier</div>
+          <div class="j-company">BNS · Vancouver, BC</div>
+        </div>
+        <div class="j-right">
+          <div class="j-salary">82K$/an</div>
+          <div class="j-type">Hybride</div>
+        </div>
+      </div>
+      <div class="job-card">
+        <div class="j-icon">🎓</div>
+        <div class="j-info">
+          <div class="j-title">Enseignant(e) FLE</div>
+          <div class="j-company">École Publique · Québec</div>
+        </div>
+        <div class="j-right">
+          <div class="j-salary">62K$/an</div>
+          <div class="j-new">NOUVEAU</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat" data-r>
+    <div class="stat-n"><span class="counter" data-t="500">0</span><em>+</em></div>
+    <div class="stat-l">Employés Placés</div>
+  </div>
+  <div class="stat" data-r>
+    <div class="stat-n"><span class="counter" data-t="200">0</span><em>+</em></div>
+    <div class="stat-l">Partenaires Employeurs</div>
+  </div>
+  <div class="stat" data-r>
+    <div class="stat-n"><span class="counter" data-t="30">0</span><em>j</em></div>
+    <div class="stat-l">Délai Moyen d'Emploi</div>
+  </div>
+  <div class="stat" data-r>
+    <div class="stat-n"><span class="counter" data-t="7">0</span></div>
+    <div class="stat-l">Ans d'Expérience</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="shead" data-r>
+    <div class="slabel">Nos Services</div>
+    <h2 class="stitle">Tout ce qu'il faut pour<br>décrocher <em>votre emploi</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="srv">
+      <span class="srv-ico">📄</span>
+      <div class="srv-name">CV Canadien Professionnel</div>
+      <div class="srv-desc">Un CV adapté aux standards canadiens, optimisé pour les ATS et les recruteurs locaux.</div>
+      <ul class="srv-list">
+        <li>Format canadien certifié</li>
+        <li>Optimisation mots-clés ATS</li>
+        <li>Mise en page professionnelle</li>
+        <li>Version française & anglaise</li>
+        <li>Révisions illimitées</li>
+      </ul>
+    </div>
+    <div class="srv">
+      <span class="srv-ico">✍️</span>
+      <div class="srv-name">Lettre de Motivation</div>
+      <div class="srv-desc">Chaque lettre est rédigée sur mesure pour le poste visé, mettant en valeur votre profil unique.</div>
+      <ul class="srv-list">
+        <li>Personnalisée par poste</li>
+        <li>Ton professionnel canadien</li>
+        <li>Mise en avant de vos atouts</li>
+        <li>Version bilingue disponible</li>
+      </ul>
+    </div>
+    <div class="srv">
+      <span class="srv-ico">🔍</span>
+      <div class="srv-name">Recherche Active d'Emplois</div>
+      <div class="srv-desc">Notre réseau d'employeurs canadiens et notre veille active sur les plateformes d'emploi travaillent pour vous.</div>
+      <ul class="srv-list">
+        <li>Accès à notre réseau d'employeurs</li>
+        <li>Candidatures ciblées</li>
+        <li>Suivi hebdomadaire</li>
+        <li>Relances professionnelles</li>
+      </ul>
+    </div>
+    <div class="srv">
+      <span class="srv-ico">🎤</span>
+      <div class="srv-name">Préparation aux Entretiens</div>
+      <div class="srv-desc">Simulations d'entretiens, coaching en anglais/français, maîtrise des questions comportementales.</div>
+      <ul class="srv-list">
+        <li>Simulation d'entretien réaliste</li>
+        <li>Questions comportementales STAR</li>
+        <li>Négociation salariale</li>
+        <li>Feedback détaillé</li>
+      </ul>
+    </div>
+    <div class="srv">
+      <span class="srv-ico">🔗</span>
+      <div class="srv-name">LinkedIn & Profil Professionnel</div>
+      <div class="srv-desc">Optimisation de votre profil LinkedIn pour attirer les recruteurs canadiens et augmenter votre visibilité.</div>
+      <ul class="srv-list">
+        <li>Profil 100% optimisé</li>
+        <li>Photo & bannière professionnelles</li>
+        <li>Réseau canadien ciblé</li>
+        <li>Stratégie de contenu</li>
+      </ul>
+    </div>
+    <div class="srv">
+      <span class="srv-ico">🛡️</span>
+      <div class="srv-name">LMIA & Permis de Travail</div>
+      <div class="srv-desc">Accompagnement complet pour obtenir un emploi avec LMIA et soumettre votre demande de permis de travail.</div>
+      <ul class="srv-list">
+        <li>Recherche d'employeurs LMIA</li>
+        <li>Préparation du dossier</li>
+        <li>Soumission IRCC</li>
+        <li>Suivi jusqu'à approbation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section class="sectors">
+  <div class="sec-header" data-r>
+    <div class="slabel">Secteurs en Forte Demande</div>
+    <h2 class="stitle">Les métiers qui <em>recrutent</em> au Canada</h2>
+  </div>
+  <div class="sector-grid">
+    <div class="sector-card">
+      <div class="sec-icon">💻</div>
+      <div class="sec-name">Technologie & IT</div>
+      <div class="sec-demand very-high">Très forte demande</div>
+      <div class="sec-salary">Salaire moyen<br><strong>85,000 $/an</strong></div>
+    </div>
+    <div class="sector-card">
+      <div class="sec-icon">🏥</div>
+      <div class="sec-name">Santé & Médical</div>
+      <div class="sec-demand very-high">Très forte demande</div>
+      <div class="sec-salary">Salaire moyen<br><strong>72,000 $/an</strong></div>
+    </div>
+    <div class="sector-card">
+      <div class="sec-icon">🏗️</div>
+      <div class="sec-name">Génie & Construction</div>
+      <div class="sec-demand high">Forte demande</div>
+      <div class="sec-salary">Salaire moyen<br><strong>78,000 $/an</strong></div>
+    </div>
+    <div class="sector-card">
+      <div class="sec-icon">📚</div>
+      <div class="sec-name">Éducation & Formation</div>
+      <div class="sec-demand high">Forte demande</div>
+      <div class="sec-salary">Salaire moyen<br><strong>60,000 $/an</strong></div>
+    </div>
+    <div class="sector-card">
+      <div class="sec-icon">💰</div>
+      <div class="sec-name">Finance & Comptabilité</div>
+      <div class="sec-demand high">Forte demande</div>
+      <div class="sec-salary">Salaire moyen<br><strong>70,000 $/an</strong></div>
+    </div>
+    <div class="sector-card">
+      <div class="sec-icon">🚗</div>
+      <div class="sec-name">Transport & Logistique</div>
+      <div class="sec-demand very-high">Très forte demande</div>
+      <div class="sec-salary">Salaire moyen<br><strong>55,000 $/an</strong></div>
+    </div>
+    <div class="sector-card">
+      <div class="sec-icon">🌾</div>
+      <div class="sec-name">Agriculture & Agroalimentaire</div>
+      <div class="sec-demand high">Forte demande</div>
+      <div class="sec-salary">Salaire moyen<br><strong>48,000 $/an</strong></div>
+    </div>
+    <div class="sector-card">
+      <div class="sec-icon">🍽️</div>
+      <div class="sec-name">Hôtellerie & Restauration</div>
+      <div class="sec-demand high">Forte demande</div>
+      <div class="sec-salary">Salaire moyen<br><strong>45,000 $/an</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- CV SECTION -->
+<section class="cv-section">
+  <div class="cv-inner">
+    <div class="cv-content" data-r>
+      <div class="slabel">CV Canadien</div>
+      <h2>Un CV qui <em>fait la différence</em> dès le premier regard</h2>
+      <p>Les recruteurs canadiens ont des attentes très spécifiques. Un CV algérien non adapté est ignoré. Notre équipe connaît les codes et crée des CVs qui ouvrent des portes.</p>
+      <div class="cv-features">
+        <div class="cvf">
+          <div class="cvf-icon">🎯</div>
+          <div class="cvf-text"><h4>Formaté pour les ATS</h4><p>Systèmes de tri automatiques des grandes entreprises — votre CV passe toujours.</p></div>
+        </div>
+        <div class="cvf">
+          <div class="cvf-icon">🇨🇦</div>
+          <div class="cvf-text"><h4>Standards Canadiens</h4><p>Pas de photo, pas d'âge, pas d'état civil — les règles canadiennes respectées.</p></div>
+        </div>
+        <div class="cvf">
+          <div class="cvf-icon">⚡</div>
+          <div class="cvf-text"><h4>Livraison en 72h</h4><p>CV complet, lettre de motivation et profil LinkedIn prêts en 3 jours.</p></div>
+        </div>
+        <div class="cvf">
+          <div class="cvf-icon">🔄</div>
+          <div class="cvf-text"><h4>Révisions Illimitées</h4><p>Jusqu'à ce que vous soyez 100% satisfait(e) — c'est notre engagement.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="cv-visual" data-r>
+      <div class="cv-preview">
+        <div class="cvp-header">
+          <div class="cvp-av">A</div>
+          <div>
+            <div class="cvp-name">Ahmed Benali</div>
+            <div class="cvp-title">Ingénieur Logiciel Senior · Toronto, ON</div>
+          </div>
+        </div>
+        <div class="cvp-section">
+          <div class="cvp-label">Compétences Techniques</div>
+          <div class="cvp-bar"><div class="cvp-fill" style="width:92%;animation-delay:.2s"></div></div>
+          <div class="cvp-skill"><span>Python / Django</span><span style="color:var(--red2)">Expert</span></div>
+          <div class="cvp-bar" style="margin-top:10px"><div class="cvp-fill" style="width:85%;animation-delay:.4s"></div></div>
+          <div class="cvp-skill"><span>React / Node.js</span><span style="color:var(--red2)">Avancé</span></div>
+          <div class="cvp-bar" style="margin-top:10px"><div class="cvp-fill" style="width:78%;animation-delay:.6s"></div></div>
+          <div class="cvp-skill"><span>AWS / DevOps</span><span style="color:var(--red2)">Avancé</span></div>
+        </div>
+        <div class="cvp-section">
+          <div class="cvp-label">Langues</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+            <span style="background:rgba(200,16,46,.15);color:var(--red2);border-radius:50px;padding:4px 12px;font-size:12px;font-weight:600;">Anglais — C1</span>
+            <span style="background:rgba(200,16,46,.15);color:var(--red2);border-radius:50px;padding:4px 12px;font-size:12px;font-weight:600;">Français — Natif</span>
+            <span style="background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);border-radius:50px;padding:4px 12px;font-size:12px;">Arabe — Natif</span>
+          </div>
+        </div>
+        <div class="badge-canada">🍁</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="testi-head" data-r>
+    <div class="slabel">Témoignages</div>
+    <h2 class="stitle">Ils travaillent <em>maintenant</em> au Canada</h2>
+  </div>
+  <div class="tg">
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-txt">"Mon CV algérien ne recevait aucune réponse depuis des mois. Trip Sun l'a transformé selon les standards canadiens et j'ai obtenu 3 entretiens la première semaine."</p>
+      <div class="tc-auth"><div class="tc-av">T</div><div><div class="tc-name">Tarek M.</div><div class="tc-info">Ingénieur IT · Maintenant à Toronto 🇨🇦</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-txt">"La préparation aux entretiens a fait toute la différence. Je savais exactement comment répondre aux questions comportementales. Emploi obtenu en 6 semaines !"</p>
+      <div class="tc-auth"><div class="tc-av">N</div><div><div class="tc-name">Nadia S.</div><div class="tc-info">Comptable CPA · Maintenant à Vancouver 🇨🇦</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-txt">"Trip Sun a trouvé un employeur prêt à sponsoriser mon LMIA. En 4 mois, j'avais mon permis de travail et un emploi de chauffeur longue distance bien rémunéré."</p>
+      <div class="tc-auth"><div class="tc-av">R</div><div><div class="tc-name">Rachid B.</div><div class="tc-info">Chauffeur Pro · Maintenant à Calgary 🇨🇦</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-s">
+  <div class="faq-inner">
+    <div class="faq-head" data-r>
+      <div class="slabel">FAQ</div>
+      <h2 class="stitle">Vos questions sur <em>l'emploi</em> au Canada</h2>
+    </div>
+    <div class="fi">
+      <div class="fq" onclick="tf(this)">Est-ce que je dois parler anglais pour travailler au Canada ?<span class="fi-ico">+</span></div>
+      <div class="fa">Cela dépend du secteur et de la province. Au Québec, le français suffit pour de nombreux postes. En Ontario et en Colombie-Britannique, l'anglais est généralement requis. Cependant, certains secteurs comme la construction ou l'agriculture acceptent des niveaux de langue plus basiques. Nous vous guidons selon votre profil.</div>
+    </div>
+    <div class="fi">
+      <div class="fq" onclick="tf(this)">Puis-je chercher un emploi depuis l'Algérie ?<span class="fi-ico">+</span></div>
+      <div class="fa">Oui, absolument. Nous gérons toute la recherche depuis l'Algérie. Les entretiens se font souvent par vidéoconférence. Une fois l'offre obtenue, nous vous accompagnons pour votre permis de travail et votre arrivée au Canada.</div>
+    </div>
+    <div class="fi">
+      <div class="fq" onclick="tf(this)">Qu'est-ce qu'un LMIA et pourquoi en ai-je besoin ?<span class="fi-ico">+</span></div>
+      <div class="fa">Le LMIA (Labour Market Impact Assessment) est un document qu'un employeur canadien doit obtenir pour prouver qu'il ne trouve pas de candidat local pour le poste. Un LMIA positif vous permet d'obtenir un permis de travail. Nous trouvons les employeurs disposés à passer par ce processus.</div>
+    </div>
+    <div class="fi">
+      <div class="fq" onclick="tf(this)">Combien de temps faut-il pour trouver un emploi au Canada ?<span class="fi-ico">+</span></div>
+      <div class="fa">En moyenne, nos clients trouvent un emploi en 3 à 8 semaines pour les profils IT et santé, et 2 à 4 mois pour d'autres secteurs. Le délai dépend de votre domaine, de vos compétences linguistiques et de la province ciblée.</div>
+    </div>
+    <div class="fi">
+      <div class="fq" onclick="tf(this)">Mon diplôme algérien sera-t-il reconnu au Canada ?<span class="fi-ico">+</span></div>
+      <div class="fa">La reconnaissance dépend du domaine. Certaines professions (médecine, droit, génie) nécessitent une équivalence officielle. Pour d'autres secteurs (IT, commerce, logistique), le diplôme algérien est généralement accepté avec votre expérience. Nous vous informons sur votre situation spécifique.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FORM -->
+<section class="cta" id="form">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <div class="cta-txt" data-r>
+      <div class="slabel">Votre Carrière Commence Ici</div>
+      <h2>Décrochez votre<br><em>emploi</em> au<br>Canada.</h2>
+      <p>Notre équipe analyse votre profil et vous propose les meilleures opportunités en moins de 48h.</p>
+      <div class="cta-info">
+        <a href="tel:+213770292137" class="ci"><span class="ci-ico">📞</span><div><div class="ci-txt">+213 770 29 21 37</div><div class="ci-sub">Lundi - Samedi · 9h-18h</div></div></a>
+        <a href="https://wa.me/213770292137" class="ci" target="_blank"><span class="ci-ico">💬</span><div><div class="ci-txt">WhatsApp Direct</div><div class="ci-sub">Réponse en moins d'1 heure</div></div></a>
+        <a href="mailto:info@tripsunevasion.com" class="ci"><span class="ci-ico">✉️</span><div><div class="ci-txt">info@tripsunevasion.com</div><div class="ci-sub">Réponse sous 24h</div></div></a>
+      </div>
+    </div>
+    <div class="form-box" data-r>
+      <div class="ftitle">💼 Demande de Recherche d'Emploi</div>
+      <div class="fr2">
+        <div class="fg"><label>Prénom</label><input type="text" placeholder="Prénom"></div>
+        <div class="fg"><label>Nom</label><input type="text" placeholder="Nom"></div>
+      </div>
+      <div class="fg"><label>Téléphone / WhatsApp</label><input type="tel" placeholder="+213 ..."></div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="email@exemple.com"></div>
+      <div class="fg">
+        <label>Secteur d'activité</label>
+        <select><option>Sélectionner...</option><option>Technologie & IT</option><option>Santé & Médical</option><option>Génie & Construction</option><option>Finance & Comptabilité</option><option>Éducation</option><option>Transport & Logistique</option><option>Autre</option></select>
+      </div>
+      <div class="fg">
+        <label>Niveau d'anglais</label>
+        <select><option>Sélectionner...</option><option>Débutant (A1-A2)</option><option>Intermédiaire (B1-B2)</option><option>Avancé (C1-C2)</option><option>Natif / Bilingue</option></select>
+      </div>
+      <div class="fg">
+        <label>Province préférée</label>
+        <select><option>Sélectionner...</option><option>Ontario</option><option>Québec</option><option>Colombie-Britannique</option><option>Alberta</option><option>Peu importe</option></select>
+      </div>
+      <button class="fsub" onclick="sub()">💼 Lancer ma Recherche d'Emploi</button>
+      <p class="fnote">Sans engagement · Analyse gratuite · Réponse sous 48h</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">TRIP SUN <span>ÉVASION</span></div>
+  <div class="flnks">
+    <a href="tel:+213770292137">+213 770 29 21 37</a>
+    <a href="mailto:info@tripsunevasion.com">info@tripsunevasion.com</a>
+    <a href="#">Politique de confidentialité</a>
+  </div>
+  <div class="fcopy">© 2025 Trip Sun Évasion</div>
+</footer>
+
+<a href="https://wa.me/213770292137" class="wa" target="_blank">💬</a>
+
+<script>
+// CURSOR
+const c=document.getElementById('c'),ct=document.getElementById('ct');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.transform=`translate(${mx-5}px,${my-5}px)`;});
+(function tick(){tx+=(mx-tx)*.12;ty+=(my-ty)*.12;ct.style.transform=`translate(${tx-19}px,${ty-19}px)`;requestAnimationFrame(tick);})();
+
+// PROGRESS
+window.addEventListener('scroll',()=>{document.getElementById('pb').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';});
+
+// REVEAL
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('[data-r],.srv,.sector-card,.tc,.cvf').forEach(el=>obs.observe(el));
+document.querySelectorAll('.srv').forEach((el,i)=>el.style.transitionDelay=(i*.1)+'s');
+document.querySelectorAll('.sector-card').forEach((el,i)=>el.style.transitionDelay=(i*.08)+'s');
+document.querySelectorAll('.tc').forEach((el,i)=>el.style.transitionDelay=(i*.12)+'s');
+document.querySelectorAll('.cvf').forEach((el,i)=>el.style.transitionDelay=(i*.12)+'s');
+
+// COUNTER
+function counter(el){const t=parseInt(el.dataset.t),d=1800,s=performance.now();(function step(n){const p=Math.min((n-s)/d,1),e=1-Math.pow(1-p,4);el.textContent=Math.floor(e*t);if(p<1)requestAnimationFrame(step);else el.textContent=t;})(s);}
+const cobs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.counter').forEach(counter);cobs.unobserve(e.target);}}),{threshold:.5});
+document.querySelectorAll('.stats').forEach(el=>cobs.observe(el));
+
+// FAQ
+function tf(el){const i=el.closest('.fi'),o=i.classList.contains('open');document.querySelectorAll('.fi.open').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open');}
+
+// SUBMIT
+function sub(){alert('✅ Merci ! Notre conseiller emploi vous contactera dans les 48 heures pour analyser votre profil et lancer votre recherche d\'emploi au Canada.');}
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+</script>
+</body>
+</html>
